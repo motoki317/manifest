@@ -19,7 +19,6 @@
     'github>motoki317/manifest//.github/renovate/semantic-commits.json5',
   ],
   platformAutomerge: true,
-  automergeType: 'branch',
   dependencyDashboardTitle: 'Renovate Dashboard 🤖',
   suppressNotifications: [
     'prIgnoreNotification',

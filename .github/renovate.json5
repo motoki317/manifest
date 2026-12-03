@@ -28,7 +28,7 @@
   prConcurrentLimit: 0,
   kubernetes: {
     managerFilePatterns: [
-      '.+\\.ya?ml$',
+      '/.+\\.ya?ml$/',
     ],
   },
 }

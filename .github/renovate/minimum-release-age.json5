@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "minimumReleaseAge": "1 day",
+  // Lets a release without a timestamp through instead of holding it on the Dependency Dashboard forever.
+  // The rule below keeps those releases from auto-merging.
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "packageRules": [
+    // Of the docker registries, only Docker Hub gives release timestamps, so ghcr.io images and OCI charts
+    // have none to wait on. Their updates stay as PRs, which a person merges once the release is 1 day old.
+    {
+      "description": "Never auto-merge releases without a release timestamp, except our own images",
+      "matchJsonata": ["releaseTimestamp ? false : true"],
+      "matchPackageNames": ["!ghcr.io/motoki317/**", "!registry.toki317.dev/**"],
+      "automerge": false,
+    },
+  ]
+}

@@ -13,6 +13,7 @@
     'github>motoki317/manifest//.github/renovate/commit-message.json5',
     'github>motoki317/manifest//.github/renovate/groups.json5',
     'github>motoki317/manifest//.github/renovate/labels.json5',
+    'github>motoki317/manifest//.github/renovate/minimum-release-age.json5',
     'github>motoki317/manifest//.github/renovate/pin-digests.json5',
     'github>motoki317/manifest//.github/renovate/regex-manager.json5',
     'github>motoki317/manifest//.github/renovate/semantic-commits.json5',

@@ -27,7 +27,7 @@ spec:
 
       containers:
         - name: mariadb
-          image: mariadb:12.0.2
+          image: mariadb:12.3.4
           env:
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:

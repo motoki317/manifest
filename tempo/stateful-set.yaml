@@ -39,7 +39,7 @@ spec:
 
       containers:
         - name: tempo
-          image: grafana/tempo:2.8.2
+          image: grafana/tempo:2.10.10
           imagePullPolicy: IfNotPresent
           args:
             - -config.file=/etc/tempo.yaml

@@ -28,7 +28,14 @@
   prConcurrentLimit: 0,
   kubernetes: {
     managerFilePatterns: [
-      '.+\\.ya?ml$',
+      '/.+\\.ya?ml$/',
     ],
   },
+  packageRules: [
+    {
+      // Plain manifests went untracked from 2025-08-30 to 2026-12-03; review that backlog as PRs, then drop this rule.
+      matchManagers: ['kubernetes'],
+      automerge: false,
+    },
+  ],
 }

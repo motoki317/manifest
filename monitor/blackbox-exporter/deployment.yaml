@@ -21,7 +21,7 @@ spec:
             secretName: blackbox-exporter
       containers:
         - name: blackbox-exporter
-          image: prom/blackbox-exporter:v0.27.0
+          image: prom/blackbox-exporter:v0.29.1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

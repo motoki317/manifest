@@ -18,6 +18,11 @@ storage:
     local:
       path: /tmp/tempo/blocks
 
+# Tempo 3 writes its live WAL here, not to storage.trace.wal; its default /var/tempo is off the PVC.
+live_store:
+  wal:
+    path: /tmp/tempo/live-store/traces
+
 metrics_generator:
   storage:
     path: /tmp/tempo/generator/wal

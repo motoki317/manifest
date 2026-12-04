@@ -30,7 +30,7 @@ spec:
 
       containers:
         - name: beyla
-          image: grafana/beyla:3.46.0
+          image: grafana/beyla:3.44.0
           securityContext:
             runAsUser: 0
             privileged: true

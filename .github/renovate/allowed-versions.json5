@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    // GROWI 8 needs MongoDB change streams, which a standalone mongod lacks; db/ runs mongo without a replica set.
+    {
+      "description": "Keep GROWI on 7.x",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["growilabs/growi"],
+      "allowedVersions": "<8",
+    },
+  ]
+}

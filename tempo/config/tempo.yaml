@@ -30,7 +30,7 @@ metrics_generator:
   storage:
     path: /tmp/tempo/generator/wal
     remote_write:
-      - url: http://victoria-metrics.monitor.svc.cluster.local/api/v1/write
+      - url: http://vmsingle-vms-victoria-metrics-k8s-stack.monitor.svc.cluster.local.:8428/api/v1/write
 
 overrides:
   defaults:

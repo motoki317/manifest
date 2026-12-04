@@ -6,9 +6,12 @@ server:
 distributor:
   receivers:
     otlp:
+      # Since Tempo 2.7 the receivers listen on localhost by default, which the Service cannot reach.
       protocols:
-        grpc: {}
-        http: {}
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
 
 storage:
   trace:

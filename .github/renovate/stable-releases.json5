@@ -1,0 +1,14 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    // Docker Hub tags carry no pre-release flag, so Renovate would update these images to GitHub pre-releases.
+    // GitHub Releases carry the flag, and ignoreUnstable (on by default) skips the releases it marks.
+    {
+      "description": "Update these images only to stable GitHub releases",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["grafana/beyla"],
+      "overrideDatasource": "github-releases",
+      "extractVersion": "^v(?<version>.+)$",
+    },
+  ]
+}

@@ -8,6 +8,7 @@
     ':semanticCommits',
     ':automergeDigest',
     ':automergePatch',
+    'github>motoki317/manifest//.github/renovate/allowed-versions.json5',
     'github>motoki317/manifest//.github/renovate/auto-merge.json5',
     'github>motoki317/manifest//.github/renovate/branch-prefix.json5',
     'github>motoki317/manifest//.github/renovate/commit-message.json5',

@@ -34,6 +34,9 @@ spec:
                 secretKeyRef:
                   name: mariadb
                   key: root-password
+            # Run mariadb-upgrade on a version change; without it the system tables stay at the old version.
+            - name: MARIADB_AUTO_UPGRADE
+              value: "1"
           ports:
             - containerPort: 3306
               name: mariadb

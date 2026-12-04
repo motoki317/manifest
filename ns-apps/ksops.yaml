@@ -9,4 +9,3 @@ metadata:
 
 files:
   - ./secrets/image-pull-secret.yaml
-  - ./secrets/refactorhub.yaml

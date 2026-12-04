@@ -5,6 +5,13 @@
       "description": "Auto merge up to minor",
       "automerge": true,
       "matchUpdateTypes": ["minor", "patch"],
-    }
+    },
+    // MongoDB starts a new minor only on data whose featureCompatibilityVersion matches the previous release, so a person sets it first.
+    {
+      "description": "Review MongoDB minor updates",
+      "matchPackageNames": ["mongo"],
+      "matchUpdateTypes": ["minor"],
+      "automerge": false,
+    },
   ]
 }

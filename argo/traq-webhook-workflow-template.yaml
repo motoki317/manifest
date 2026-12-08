@@ -11,7 +11,6 @@ spec:
       inputs:
         parameters:
           - name: webhook-url
-          - name: webhook-secret
       container:
         image: alpine:3
         command:
@@ -41,7 +40,10 @@ spec:
               )
             fi
 
+            # Keep WEBHOOK_SECRET out of the pod log, because xtrace from set -eux prints the -hmac argument.
+            set +x
             SIGNATURE=$(echo -n "$MESSAGE" | openssl sha1 -hmac "$WEBHOOK_SECRET" -binary | xxd -p)
+            set -x
             curl -X POST -H "Content-Type: text/plain; charset=utf-8" -H "X-TRAQ-Signature: $SIGNATURE" -d "$MESSAGE" "$WEBHOOK_URL"
         env:
           - name: WORKFLOW_BASE_URL
@@ -59,4 +61,7 @@ spec:
           - name: WEBHOOK_URL
             value: "{{inputs.parameters.webhook-url}}"
           - name: WEBHOOK_SECRET
-            value: "{{inputs.parameters.webhook-secret}}"
+            valueFrom:
+              secretKeyRef:
+                name: argo-workflows-traq-webhook
+                key: WEBHOOK_SECRET

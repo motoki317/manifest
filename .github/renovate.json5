@@ -16,6 +16,7 @@
     'github>motoki317/manifest//.github/renovate/minimum-release-age.json5',
     'github>motoki317/manifest//.github/renovate/pin-digests.json5',
     'github>motoki317/manifest//.github/renovate/regex-manager.json5',
+    'github>motoki317/manifest//.github/renovate/release-timestamps.json5',
     'github>motoki317/manifest//.github/renovate/semantic-commits.json5',
     'github>motoki317/manifest//.github/renovate/stable-releases.json5',
   ],

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    // helm.goharbor.io timestamps a chart when its upload PR opens, which can be days before the PR merges
+    // and the chart goes public. GitHub releases follow the upload, so minimumReleaseAge counts from the release.
+    {
+      "description": "Take the harbor chart's release time from its GitHub release",
+      "matchDatasources": ["helm"],
+      "matchPackageNames": ["harbor"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "goharbor/harbor-helm",
+      // Without this override, github-releases queries the extracted helm.goharbor.io URL as a GitHub server.
+      "registryUrls": ["https://github.com"],
+      "extractVersion": "^v(?<version>.+)$",
+    },
+  ]
+}

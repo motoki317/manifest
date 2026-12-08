@@ -40,7 +40,10 @@ spec:
               )
             fi
 
+            # Keep WEBHOOK_SECRET out of the pod log, because xtrace from set -eux prints the -hmac argument.
+            set +x
             SIGNATURE=$(echo -n "$MESSAGE" | openssl sha1 -hmac "$WEBHOOK_SECRET" -binary | xxd -p)
+            set -x
             curl -X POST -H "Content-Type: text/plain; charset=utf-8" -H "X-TRAQ-Signature: $SIGNATURE" -d "$MESSAGE" "$WEBHOOK_URL"
         env:
           - name: WORKFLOW_BASE_URL

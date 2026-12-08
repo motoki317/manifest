@@ -14,3 +14,6 @@ resources:
   # - test-success-cron-workflow.yaml
   - test-success-workflow-template.yaml
   - traq-webhook-workflow-template.yaml
+
+generators:
+  - ksops.yaml

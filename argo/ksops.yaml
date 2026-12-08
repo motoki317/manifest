@@ -1,0 +1,22 @@
+apiVersion: viaduct.ai/v1
+kind: ksops
+metadata:
+  name: ksops
+  annotations:
+    config.kubernetes.io/function: |
+      exec:
+        path: ksops
+
+# The exit handler reads the argo-workflows-traq-webhook Secret from the workflow's namespace, so each namespace in
+# controller.workflowNamespaces (values.yaml) needs an entry. Sharing one encrypted file keeps a rotation to one edit.
+secretFrom:
+  - metadata:
+      name: argo-workflows-traq-webhook
+      namespace: argo
+    envs:
+      - ./secrets/traq-webhook.env
+  - metadata:
+      name: argo-workflows-traq-webhook
+      namespace: backup
+    envs:
+      - ./secrets/traq-webhook.env

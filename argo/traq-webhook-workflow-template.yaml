@@ -11,7 +11,6 @@ spec:
       inputs:
         parameters:
           - name: webhook-url
-          - name: webhook-secret
       container:
         image: alpine:3
         command:
@@ -59,4 +58,7 @@ spec:
           - name: WEBHOOK_URL
             value: "{{inputs.parameters.webhook-url}}"
           - name: WEBHOOK_SECRET
-            value: "{{inputs.parameters.webhook-secret}}"
+            valueFrom:
+              secretKeyRef:
+                name: argo-workflows-traq-webhook
+                key: WEBHOOK_SECRET

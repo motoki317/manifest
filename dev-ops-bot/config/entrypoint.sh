@@ -2,9 +2,7 @@
 
 set -eux
 
-# Install commands for deploy scripts
-echo "Installing misc deploy scripts ..."
-apk add --no-cache git openssh curl npm
+apk add --no-cache curl
 
 # Install kubectl
 echo "Installing kubectl ..."

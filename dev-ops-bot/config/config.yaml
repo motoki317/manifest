@@ -17,27 +17,6 @@ stamps:
 tmpDir: "/commands"
 
 templates:
-  - name: check
-    command: |
-      #!/bin/sh
-      
-      set -euo pipefail
-      
-      if [ "$#" -ne 1 ]; then
-        echo "Usage: $0 DIRECTORY" >&2
-        exit 1
-      fi
-      
-      DIRECTORY=$1
-      
-      TMP_DIR=$(mktemp -d)
-      trap 'rm -r "$TMP_DIR"' EXIT
-      cd "$TMP_DIR"
-      git clone git@github.com:traPtitech/manifest.git --depth 1
-      cd manifest
-      
-      cd "$DIRECTORY"
-      yq '.images' kustomization.yaml
   - name: dispatch-github-workflow
     command: |
       #!/bin/sh
@@ -69,10 +48,6 @@ templates:
       exec kubectl "$@"
 
 commands:
-  - name: check
-    description: "Checks kustomize image versions in specified directory."
-    templateRef: check
-    argsSyntax: "[directory]"
   - name: update
     description: "Starts Renovate on manifest repository."
     templateRef: dispatch-github-workflow

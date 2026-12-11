@@ -1,4 +1,3 @@
-# common defines various settings for use by all NeoShowcase components.
 common:
   additionalLinks:
     - name: Wiki
@@ -101,7 +100,6 @@ observability:
 app:
   imagePullSecret: 'ns-image-pull-secret'
 
-# ns-builder component
 builder:
   replicas: 1
   buildpack:

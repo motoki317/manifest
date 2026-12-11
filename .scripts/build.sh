@@ -5,8 +5,8 @@ set -euo pipefail
 if [ "$#" -lt 1 ]; then
   echo >&2 "Build a kustomize directory."
   echo >&2 "Usage: $0 <dir-to-build>"
-  echo >&2 "Example: $0 ./dev/karpenter"
-  echo >&2 "Example: NAMESPACE=kube-system $0 ./dev/karpenter"
+  echo >&2 "Example: $0 ./tempo"
+  echo >&2 "Example: NAMESPACE=kube-system $0 ./tempo"
   exit 1
 fi
 

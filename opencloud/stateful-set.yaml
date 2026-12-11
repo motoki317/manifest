@@ -7,8 +7,7 @@ spec:
   serviceName: opencloud
   podManagementPolicy: Parallel
   revisionHistoryLimit: 0
-  # While OpenCloud runs, nothing else must change files in its posix storage.
-  # To import or repair files on disk, commit 0 here first.
+  # Scale to zero before changing files in POSIX storage.
   replicas: 1
   selector:
     matchLabels:
@@ -26,8 +25,7 @@ spec:
         runAsGroup: 1000
 
       volumes:
-        # With type: Directory, the pod does not start if a dir is missing. Otherwise kubelet
-        # creates the dir owned by root, and uid 1000 cannot write to it.
+        # A missing directory must stop the pod: a root-owned replacement blocks UID 1000.
         - name: config
           hostPath:
             path: /srv/opencloud/config
@@ -40,9 +38,7 @@ spec:
       containers:
         - name: opencloud
           image: opencloud
-          # Same as the official compose: init writes /etc/opencloud/opencloud.yaml (secrets, generated admin
-          # password) on the first start. On later starts init exits with an error because the file exists,
-          # and `|| true` ignores that error.
+          # Init writes the config and admin password on first start; an existing config makes init fail.
           command: ["/bin/sh", "-c", "opencloud init || true; exec opencloud server"]
           ports:
             - containerPort: 9200

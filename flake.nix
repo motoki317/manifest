@@ -55,8 +55,10 @@
                 ++ (with pkgs; [
                   age
                   curl
+                  wget
                   dyff
                   gh
+                  git
                   gnugrep
                   gnused
                   just

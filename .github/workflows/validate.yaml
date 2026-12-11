@@ -22,6 +22,16 @@ jobs:
 #          sudo install ksops-dry-run /usr/local/bin/ksops
 #          rm ksops-dry-run-linux-amd64.tar.gz
 
+      - name: Stop schema setup on download failure
+        run: |
+          mkdir -p "$RUNNER_TEMP/schema-test/bin"
+          cd "$RUNNER_TEMP/schema-test"
+          printf '#!/bin/sh\nexit 42\n' > bin/wget
+          chmod +x bin/wget
+          status=0
+          PATH="$PWD/bin:$PATH" "$GITHUB_WORKSPACE/.scripts/setup-crd.sh" || status=$?
+          test "$status" = 42
+
       - name: Cache CRDs
         id: crd
         uses: actions/cache@v6

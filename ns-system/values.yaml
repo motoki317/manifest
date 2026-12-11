@@ -35,7 +35,7 @@ known_hosts:
 domains:
   - domain: "toki317.dev"
     excludes: []
-    auth:
+    auth: &appAuth
       available: true
       soft:
         - name: auth-soft
@@ -45,14 +45,30 @@ domains:
           namespace: auth
   - domain: "*.ns.toki317.dev"
     excludes: []
-    auth:
-      available: true
-      soft:
-        - name: auth-soft
-          namespace: auth
-      hard:
-        - name: auth-hard
-          namespace: auth
+    auth: *appAuth
+  - domain: "*.toki317.dev"
+    # Hosts served outside NeoShowcase on the same Traefik: an app must not claim them.
+    excludes:
+      - ns.toki317.dev
+      - o001.toki317.dev
+      - "*.o001.toki317.dev"
+      - adminer.toki317.dev
+      - auth.toki317.dev
+      - cd.toki317.dev
+      - cloud.toki317.dev
+      - git.toki317.dev
+      - hds-osc.toki317.dev
+      - japari.toki317.dev
+      - kd.toki317.dev
+      - monitor-nodes.toki317.dev
+      - monitor.toki317.dev
+      - pushgateway.toki317.dev
+      - q.toki317.dev
+      - refsearch.toki317.dev
+      - registry.toki317.dev
+      - traefik.toki317.dev
+      - workflow.toki317.dev
+    auth: *appAuth
 
 tls:
   type: cert-manager

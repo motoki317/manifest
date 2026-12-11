@@ -10,10 +10,11 @@ if [ "$#" -lt 1 ]; then
   exit 1
 fi
 
-BASENAME=$(basename "$1")
-NAMESPACE="${NAMESPACE:-$BASENAME}"
-
+separator=false
 for dir in "$@"; do
   kustomize build "$dir" --enable-alpha-plugins --enable-exec --load-restrictor LoadRestrictionsNone --enable-helm |
-    yq ".metadata.namespace = (.metadata.namespace // \"$NAMESPACE\")"
+    namespace="${NAMESPACE:-$(basename "$dir")}" yq 'select(. != null) | .metadata.namespace = (.metadata.namespace // strenv(namespace))' |
+    if "$separator"; then sed '1i\
+---'; else cat; fi
+  separator=true
 done

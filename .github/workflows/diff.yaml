@@ -31,8 +31,13 @@ jobs:
 
       - name: Install dyff
         run: |
-          set -o pipefail
-          curl -fsL https://git.io/JYfAY | bash
+          # renovate:general datasource=github-releases depName=homeport/dyff
+          version="v1.12.0"
+          asset="dyff_${version#v}_linux_amd64.tar.gz"
+          cd "$(mktemp -d)"
+          wget -q -O "$asset" "https://github.com/homeport/dyff/releases/download/$version/$asset"
+          tar -xzf "$asset" dyff
+          sudo install dyff /usr/local/bin
 
       - name: Diff
         id: diff

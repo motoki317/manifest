@@ -7,23 +7,20 @@ cd "$(dirname "$0")"/..
 if [ "$#" -lt 1 ]; then
   echo >&2 "A utility script to build and compare a kustomize directory."
   echo >&2 "Usage: $0 <relative-dir-to-build> [dir2 [...]]"
-  echo >&2 "Example: $0 ./dev/karpenter"
-  echo >&2 "Example: TARGET=feat/my-branch $0 ./prod/*/"
-  echo >&2 "Example: DYFF_OPTIONS=\"--omit-header --output github\" $0 ./prod/*/"
+  echo >&2 "Example: $0 ./tempo"
+  echo >&2 "Example: TARGET=feat/my-branch $0 ./tempo/"
+  echo >&2 "Example: DYFF_OPTIONS=\"--omit-header --output github\" $0 ./tempo/"
   exit 1
 fi
 
 TARGET="${TARGET:-main}"
 DYFF_OPTIONS="${DYFF_OPTIONS:-"--omit-header"}"
 
-# Create a unique worktree directory in tmp
 WORKTREE_DIR=$(mktemp -d /tmp/manifest.XXXXXX)
 
-# Temporary files for build output
 BEFORE_TMP=$(mktemp)
 AFTER_TMP=$(mktemp)
 
-# Cleanup function to remove temporary files and directories on exit or failure
 cleanup() {
   if [ -d "$WORKTREE_DIR" ]; then
     git worktree remove --force "$WORKTREE_DIR" 2>/dev/null || true
@@ -33,7 +30,6 @@ cleanup() {
   rm -f "$AFTER_TMP"
 }
 
-# Set trap to cleanup on exit
 trap cleanup EXIT
 
 echo >&2 "==> Creating git worktree for ${TARGET} ..."

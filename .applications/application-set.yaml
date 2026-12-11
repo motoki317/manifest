@@ -6,19 +6,15 @@ metadata:
 
 spec:
   syncPolicy:
-    # Prevents ArgoCD from deleting Application resources when the Application is deleted.
+    # Keep workloads when their Application is deleted.
     # https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Application-Deletion/
     preserveResourcesOnDeletion: true
-    # Prevents ApplicationSet from deleting Application when it is no longer discovered.
+    # Removing a directory stops discovery but keeps the Application.
     # https://argo-cd.readthedocs.io/en/latest/operator-manual/applicationset/Controlling-Resource-Modification/
     applicationsSync: create-update
-    # To properly delete an Application itself and its resources, first delete the directory from the git repository
-    # and then delete the Application using cascading deletion from the UI.
+    # For intentional removal, follow .github/guides/local.md.
 
   ignoreApplicationDifferences: []
-    # Allow temporary sync toggle
-    # - jsonPointers:
-    #     - /spec/syncPolicy
 
   generators:
     - git:
@@ -45,7 +41,7 @@ spec:
         syncOptions:
           - CreateNamespace=true
           - RespectIgnoreDifferences=true
-          # Workaround to error "... is invalid: metadata.annotations: Too long: must have at most 262144 bytes"
+          # Client-side apply exceeds the annotation size limit on large CRDs.
           # https://github.com/prometheus-community/helm-charts/issues/3345#issuecomment-1574929706
           - ServerSideApply=true
         automated:

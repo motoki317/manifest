@@ -41,7 +41,10 @@ jobs:
 
       - name: Diff
         id: diff
+        shell: bash
         run: |
+          # A failed build must not be reported as an empty diff.
+          shopt -qo pipefail
           TARGET=HEAD^ \
             DYFF_OPTIONS="--omit-header --output github" \
             .scripts/diff-to-old.sh ./*/ \

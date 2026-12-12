@@ -34,6 +34,6 @@ python3 openapi2jsonschema.py crd.yaml
 rm crd.yaml
 
 # renovate:general datasource=helm depName=victoria-metrics-k8s-stack registryUrl=https://victoriametrics.github.io/helm-charts/
-helm template --include-crds --repo https://victoriametrics.github.io/helm-charts/ --set settings.clusterName=test victoria-metrics-k8s-stack --version "0.100.1" > crd.yaml
+helm template --include-crds --repo https://victoriametrics.github.io/helm-charts/ --set settings.clusterName=test victoria-metrics-k8s-stack --version "0.100.2" > crd.yaml
 python3 openapi2jsonschema.py crd.yaml
 rm crd.yaml

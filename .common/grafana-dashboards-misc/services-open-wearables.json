@@ -549,7 +549,7 @@
     {
       "type": "stat",
       "title": "Avg HRV (SDNN)",
-      "description": "Average over the selected range; the sparkline shows weekly averages. Blue: no guideline. Cut-offs such as SDNN < 50 ms come from 24-hour Holter recordings and do not apply to short wearable readings (Task Force 1996, https://doi.org/10.1161/01.CIR.93.5.1043; Nunan et al. 2010, https://pubmed.ncbi.nlm.nih.gov/20663071/). Compare against your own baseline.",
+      "description": "Average of every reading in the selected range; the sparkline shows each reading. Blue: no guideline. Cut-offs such as SDNN < 50 ms come from 24-hour Holter recordings and do not apply to short wearable readings (Task Force 1996, https://doi.org/10.1161/01.CIR.93.5.1043; Nunan et al. 2010, https://pubmed.ncbi.nlm.nih.gov/20663071/). Compare against your own baseline.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -563,7 +563,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT date_trunc('week', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, avg(value) AS \"HRV\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate_variability_sdnn')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
+          "rawSql": "SELECT recorded_at AS time, value AS \"HRV\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate_variability_sdnn')\n  AND $__timeFilter(recorded_at)\nORDER BY 1",
           "refId": "A"
         }
       ],

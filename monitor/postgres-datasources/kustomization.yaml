@@ -1,0 +1,3 @@
+# Grafana's sidecar loads Secrets labeled grafana_datasource; a Secret keeps the read-only password out of the repo.
+generators:
+  - ksops.yaml

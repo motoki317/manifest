@@ -1,0 +1,40 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: frontend
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: frontend
+          image: open-wearables-frontend
+          env:
+            # The address the dashboard shows to clients such as the phone app.
+            - name: VITE_API_URL
+              value: https://wearables-api.toki317.dev
+            # The frontend server calls the API on the browser's behalf; stay in the cluster.
+            - name: API_URL
+              value: http://api:8000
+          ports:
+            - containerPort: 3000
+              name: http
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi

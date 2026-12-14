@@ -29,6 +29,7 @@ resources:
   - ../.common/grafana-dashboards-misc
   - blackbox-exporter
   - domain-exporter
+  - postgres-datasources
   - probes
   - rules
   - s3-exporter

@@ -26,6 +26,11 @@ spec:
           hostPath:
             path: /srv/postgresql
             type: DirectoryOrCreate
+        # The runtime default /dev/shm is 64 MiB, too small for parallel hash joins on large tables.
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 256Mi
 
       containers:
         - name: postgres
@@ -48,6 +53,8 @@ spec:
             # 18+ keeps PGDATA in a per-major subdirectory, so pg_upgrade --link sees both clusters on one mount.
             - mountPath: /var/lib/postgresql
               name: data
+            - mountPath: /dev/shm
+              name: shm
           resources:
             requests:
               cpu: 100m

@@ -10,6 +10,8 @@ metadata:
 
 spec:
   backoffLimit: 6
+  # Bounds the wait for Postgres, so an unreachable server fails the hook instead of leaving the db sync running forever.
+  activeDeadlineSeconds: 600
   template:
     spec:
       enableServiceLinks: false

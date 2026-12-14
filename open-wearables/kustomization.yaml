@@ -17,12 +17,10 @@ configMapGenerator:
 images:
   - name: open-wearables-backend
     newName: themomentum/open-wearables-backend
-    newTag: 0.11.0
-    digest: sha256:aaa0ccc7e6dcfbb3a36db6e0f63ec2782cf31a5bbd7cb466d11cd8d4657bc6dd
+    newTag: 0.11.0@sha256:aaa0ccc7e6dcfbb3a36db6e0f63ec2782cf31a5bbd7cb466d11cd8d4657bc6dd
   - name: open-wearables-frontend
     newName: themomentum/open-wearables-frontend
-    newTag: 0.11.0
-    digest: sha256:f78f925612034b2a9f196ebda562c21258e84573f8eb1f1e024d43bd49b887ba
+    newTag: 0.11.0@sha256:f78f925612034b2a9f196ebda562c21258e84573f8eb1f1e024d43bd49b887ba
   - name: redis
     newTag: 8.12.2
 

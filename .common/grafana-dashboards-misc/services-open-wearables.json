@@ -847,7 +847,6 @@
               "mode": "none",
               "group": "A"
             },
-            "axisSoftMin": 40,
             "axisSoftMax": 100,
             "thresholdsStyle": {
               "mode": "dashed+area"
@@ -885,7 +884,8 @@
                 "value": 131
               }
             ]
-          }
+          },
+          "min": 0
         },
         "overrides": []
       },
@@ -991,7 +991,7 @@
     {
       "type": "timeseries",
       "title": "Blood oxygen (daily average)",
-      "description": "Bands follow the NEWS2 SpO2 scale 1: 96% or more green (0 points), 94-95% yellow (1), 92-93% orange (2), 91% or less red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). Wrist oximeters read less accurately than clinical ones. The axis starts at 90% so the bands stay readable.",
+      "description": "Bands follow the NEWS2 SpO2 scale 1: 96% or more green (0 points), 94-95% yellow (1), 92-93% orange (2), 91% or less red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). Wrist oximeters read less accurately than clinical ones.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1026,7 +1026,6 @@
               "mode": "none",
               "group": "A"
             },
-            "axisSoftMin": 90,
             "thresholdsStyle": {
               "mode": "dashed+area"
             }
@@ -1056,7 +1055,8 @@
               }
             ]
           },
-          "max": 100
+          "max": 100,
+          "min": 0
         },
         "overrides": []
       },
@@ -1768,7 +1768,8 @@
                 "value": null
               }
             ]
-          }
+          },
+          "min": 0
         },
         "overrides": []
       },
@@ -1832,7 +1833,6 @@
               "mode": "none",
               "group": "A"
             },
-            "axisSoftMin": 15,
             "axisSoftMax": 30,
             "thresholdsStyle": {
               "mode": "dashed+area"
@@ -1862,7 +1862,8 @@
                 "value": 30
               }
             ]
-          }
+          },
+          "min": 0
         },
         "overrides": []
       },
@@ -1942,7 +1943,9 @@
                 "value": null
               }
             ]
-          }
+          },
+          "min": 0,
+          "max": 100
         },
         "overrides": []
       },

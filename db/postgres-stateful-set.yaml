@@ -1,0 +1,56 @@
+kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: postgres
+
+spec:
+  serviceName: postgres
+  podManagementPolicy: Parallel
+  revisionHistoryLimit: 0
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        kubernetes.io/hostname: moto-a1-3
+
+      volumes:
+        # Not /srv/postgres: that path may still hold the removed PostgreSQL 12 cluster (#986), which 18 cannot open.
+        - name: data
+          hostPath:
+            path: /srv/postgresql
+            type: DirectoryOrCreate
+
+      containers:
+        - name: postgres
+          image: postgres
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+          ports:
+            - containerPort: 5432
+              name: postgres
+          # The init-time server listens on the socket only, so TCP readiness waits for the real server.
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+            periodSeconds: 10
+          volumeMounts:
+            # 18+ keeps PGDATA in a per-major subdirectory, so pg_upgrade --link sees both clusters on one mount.
+            - mountPath: /var/lib/postgresql
+              name: data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi

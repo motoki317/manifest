@@ -6,6 +6,19 @@ resources:
   - mariadb-stateful-set.yaml
   - mongo-service.yaml
   - mongo-stateful-set.yaml
+  - postgres-provision-job.yaml
+  - postgres-service.yaml
+  - postgres-stateful-set.yaml
+
+configMapGenerator:
+  - name: postgres-provision
+    files:
+      - postgres-provision/00-grafana.sql
+      - postgres-provision/open-wearables.sql
+
+images:
+  - name: postgres
+    newTag: "18.7"
 
 generators:
   - ksops.yaml

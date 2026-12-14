@@ -10,3 +10,5 @@ metadata:
 files:
   - ./secrets/mariadb.yaml
   - ./secrets/mongo.yaml
+  - ./secrets/postgres.yaml
+  - ./secrets/postgres-roles.yaml

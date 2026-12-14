@@ -16,7 +16,7 @@ configMapGenerator:
       - nodes-syslog.json
       - nodes-windows-exporter.json
       - resources-s3.json
-      - services-hds.json
       - services-japari.json
+      - services-open-wearables.json
       - services-switchbot.json
       - services-traq.json

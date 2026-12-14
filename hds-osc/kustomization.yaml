@@ -1,4 +1,0 @@
-resources:
-  - app.yaml
-  - ingress-route.yaml
-  - service-monitor.yaml

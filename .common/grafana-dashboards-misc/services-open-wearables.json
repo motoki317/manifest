@@ -25,108 +25,60 @@
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
   "links": [],
+  "preload": false,
+  "refresh": "",
+  "schemaVersion": 42,
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Services / Open Wearables",
+  "uid": "services-open-wearables",
+  "version": 1,
+  "description": "Apple Health data synced into Open Wearables. Colors: green = within the guideline, yellow = borderline, orange = clearly outside, red = far outside or not recommended, blue = measured value with no guideline. Each panel description cites its source.",
   "panels": [
     {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 0
+      "type": "text",
+      "title": "",
+      "transparent": true,
+      "options": {
+        "mode": "markdown",
+        "content": "**Colors** · <span style=\"color:#73BF69\">green</span>: within the guideline · <span style=\"color:#EAB839\">yellow</span>: borderline · <span style=\"color:#FF9830\">orange</span>: clearly outside · <span style=\"color:#F2495C\">red</span>: far outside or not recommended · <span style=\"color:#5794F2\">blue</span>: measured value with no guideline. Each panel's ⓘ names its source."
       },
       "id": 1,
-      "panels": [],
-      "title": "Summary",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
-          },
-          "unit": "none",
-          "decimals": 0
-        },
-        "overrides": []
-      },
       "gridPos": {
         "x": 0,
-        "y": 1,
-        "w": 3,
-        "h": 4
-      },
-      "id": 2,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "table",
-          "rawQuery": true,
-          "rawSql": "SELECT avg(steps) AS \"Steps\"\nFROM (SELECT time, max(total) AS \"steps\"\nFROM (\n  SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, data_source_id, sum(value) AS total\n  FROM series_sample\n  WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'steps')\n    AND is_daily_total IS NOT TRUE\n    AND $__timeFilter(recorded_at)\n  GROUP BY 1, 2\n) per_source\nGROUP BY 1\nORDER BY 1) per_day",
-          "refId": "A"
-        }
-      ],
-      "title": "Steps / day",
-      "type": "stat",
-      "description": "Average over the selected range; per day, the larger of Apple Watch and iPhone counts."
+        "y": 0,
+        "w": 24,
+        "h": 2
+      }
     },
     {
+      "type": "row",
+      "title": "Summary",
+      "collapsed": false,
+      "panels": [],
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "Avg sleep / night",
+      "description": "Average total sleep per wake-up day. Bands: under 6 h red, 6-7 h yellow, 7-9 h green, 9-10 h yellow, over 10 h red. Sources: AASM/SRS adult consensus, 7 h or more (Watson et al. 2015, https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/); National Sleep Foundation ages 26-64: 7-9 h recommended, 6 or 10 h may be appropriate, under 6 or over 10 h not recommended (Hirshkowitz et al. 2015, https://pubmed.ncbi.nlm.nih.gov/29073398/).",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
-          },
-          "unit": "h",
-          "decimals": 1
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "x": 3,
-        "y": 1,
-        "w": 3,
-        "h": 4
-      },
-      "id": 3,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
       },
       "targets": [
         {
@@ -141,45 +93,146 @@
           "refId": "A"
         }
       ],
-      "title": "Sleep / night",
-      "type": "stat",
-      "description": "Average total sleep per wake-up day over the selected range."
+      "fieldConfig": {
+        "defaults": {
+          "unit": "h",
+          "decimals": 1,
+          "min": 0,
+          "max": 12,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 6
+              },
+              {
+                "color": "green",
+                "value": 7
+              },
+              {
+                "color": "#EAB839",
+                "value": 9
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "sizing": "auto",
+        "orientation": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75
+      },
+      "id": 3,
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 6,
+        "h": 7
+      }
     },
     {
+      "type": "gauge",
+      "title": "Avg steps / day",
+      "description": "Average of complete JST days; per day, the larger of Apple Watch and iPhone counts. Bands: under 5,000 red (sedentary), 5,000-7,999 yellow, 8,000 or more green. Sources: MHLW Physical Activity Guide 2023, about 8,000 steps/day or more for adults (https://www.mhlw.go.jp/content/001204942.pdf); Tudor-Locke & Bassett 2004, under 5,000 steps/day = sedentary (https://pubmed.ncbi.nlm.nih.gov/14715035/).",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
       },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT avg(steps) AS \"Steps\"\nFROM (SELECT time, max(total) AS steps\nFROM (\n  SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, data_source_id, sum(value) AS total\n  FROM series_sample\n  WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'steps')\n    AND is_daily_total IS NOT TRUE\n    AND $__timeFilter(recorded_at)\n    AND recorded_at < date_trunc('day', now() AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo'\n  GROUP BY 1, 2\n) per_source\nGROUP BY 1\nORDER BY 1) per_day",
+          "refId": "A"
+        }
+      ],
       "fieldConfig": {
         "defaults": {
+          "unit": "locale",
+          "decimals": 0,
+          "min": 0,
+          "max": 15000,
           "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
+            "mode": "thresholds"
           },
-          "unit": "bpm",
-          "decimals": 0
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 5000
+              },
+              {
+                "color": "green",
+                "value": 8000
+              }
+            ]
+          }
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 6,
-        "y": 1,
-        "w": 3,
-        "h": 4
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "sizing": "auto",
+        "orientation": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75
       },
       "id": 4,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
+      "gridPos": {
+        "x": 6,
+        "y": 3,
+        "w": 6,
+        "h": 7
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "Avg resting heart rate",
+      "description": "Average over the selected range. Bands follow the NEWS2 pulse score: 51-90 green (0 points), 41-50 and 91-110 yellow (1), 111-130 orange (2), 40 or less and 131 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). NEWS2 targets acute care; a resting rate below 60 is common in fit adults (AHA, https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -190,208 +243,162 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT avg(value) AS \"Resting HR\" FROM series_sample WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'resting_heart_rate') AND $__timeFilter(recorded_at)",
+          "rawSql": "SELECT avg(value) AS \"Resting HR\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'resting_heart_rate')\n  AND $__timeFilter(recorded_at)",
           "refId": "A"
         }
       ],
-      "title": "Resting HR",
-      "type": "stat",
-      "description": "Average over the selected range."
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "bpm",
+          "decimals": 0,
+          "min": 0,
+          "max": 140,
           "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
+            "mode": "thresholds"
           },
-          "unit": "ms",
-          "decimals": 0
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 41
+              },
+              {
+                "color": "green",
+                "value": 51
+              },
+              {
+                "color": "#EAB839",
+                "value": 91
+              },
+              {
+                "color": "orange",
+                "value": 111
+              },
+              {
+                "color": "red",
+                "value": 131
+              }
+            ]
+          }
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 9,
-        "y": 1,
-        "w": 3,
-        "h": 4
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "sizing": "auto",
+        "orientation": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75
       },
       "id": 5,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "table",
-          "rawQuery": true,
-          "rawSql": "SELECT avg(value) AS \"HRV\" FROM series_sample WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate_variability_sdnn') AND $__timeFilter(recorded_at)",
-          "refId": "A"
-        }
-      ],
-      "title": "HRV (SDNN)",
-      "type": "stat",
-      "description": "Average over the selected range."
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
-          },
-          "unit": "none",
-          "decimals": 1
-        },
-        "overrides": []
-      },
       "gridPos": {
         "x": 12,
-        "y": 1,
-        "w": 3,
-        "h": 4
+        "y": 3,
+        "w": 6,
+        "h": 7
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "Avg respiratory rate",
+      "description": "Average over the selected range. Bands follow the NEWS2 respiration score: 12-20 green (0 points), 9-11 yellow (1), 21-24 orange (2), 8 or less and 25 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT avg(value) AS \"Respiratory rate\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'respiratory_rate')\n  AND $__timeFilter(recorded_at)",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: br/min",
+          "decimals": 1,
+          "min": 0,
+          "max": 30,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 9
+              },
+              {
+                "color": "green",
+                "value": 12
+              },
+              {
+                "color": "orange",
+                "value": 21
+              },
+              {
+                "color": "red",
+                "value": 25
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "sizing": "auto",
+        "orientation": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75
       },
       "id": 6,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "table",
-          "rawQuery": true,
-          "rawSql": "SELECT recorded_at AS time, value AS \"VO2 max\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'vo2_max')\nORDER BY recorded_at DESC\nLIMIT 1",
-          "refId": "A"
-        }
-      ],
-      "title": "VO2 max (latest)",
-      "type": "stat",
-      "description": "Latest estimate in ml/kg/min, regardless of the selected range."
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
-          },
-          "unit": "none",
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "x": 15,
-        "y": 1,
-        "w": 3,
-        "h": 4
-      },
-      "id": 7,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "table",
-          "rawQuery": true,
-          "rawSql": "SELECT count(*) AS \"Workouts\"\nFROM event_record\nWHERE category = 'workout'\n  AND $__timeFilter(start_datetime)",
-          "refId": "A"
-        }
-      ],
-      "title": "Workouts",
-      "type": "stat",
-      "description": "Workouts in the selected range."
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
-          },
-          "unit": "masskg",
-          "decimals": 1
-        },
-        "overrides": []
-      },
       "gridPos": {
         "x": 18,
-        "y": 1,
-        "w": 3,
-        "h": 4
-      },
-      "id": 26,
-      "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
+        "y": 3,
+        "w": 6,
+        "h": 7
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "Avg blood oxygen",
+      "description": "Average over the selected range. Bands follow the NEWS2 SpO2 scale 1: 96% or more green (0 points), 94-95% yellow (1), 92-93% orange (2), 91% or less red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). Wrist oximeters read less accurately than clinical ones.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -402,41 +409,44 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT recorded_at AS time, value AS \"Weight\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'weight')\nORDER BY recorded_at DESC\nLIMIT 1",
+          "rawSql": "SELECT avg(value) AS \"SpO2\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'oxygen_saturation')\n  AND $__timeFilter(recorded_at)",
           "refId": "A"
         }
       ],
-      "title": "Weight (latest)",
-      "type": "stat",
-      "description": "Latest measurement, regardless of the selected range."
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "text"
-          },
           "unit": "percent",
-          "decimals": 1
+          "decimals": 1,
+          "min": 0,
+          "max": 100,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 92
+              },
+              {
+                "color": "#EAB839",
+                "value": 94
+              },
+              {
+                "color": "green",
+                "value": 96
+              }
+            ]
+          }
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 21,
-        "y": 1,
-        "w": 3,
-        "h": 4
-      },
-      "id": 27,
       "options": {
-        "colorMode": "none",
-        "graphMode": "none",
-        "justifyMode": "center",
         "reduceOptions": {
           "calcs": [
             "lastNotNull"
@@ -444,7 +454,28 @@
           "fields": "",
           "values": false
         },
-        "textMode": "value"
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "sizing": "auto",
+        "orientation": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75
+      },
+      "id": 7,
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 6,
+        "h": 7
+      }
+    },
+    {
+      "type": "gauge",
+      "title": "BMI (latest)",
+      "description": "Latest measurement, regardless of the selected range. Bands: 18.5-24.9 green (normal), under 18.5 yellow (underweight), 25-29.9 yellow (WHO overweight; JASSO obesity class 1), 30 or more red (WHO obesity). Sources: WHO (https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index), JASSO (http://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -455,82 +486,281 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT recorded_at AS time, value AS \"Body fat\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_fat_percentage')\nORDER BY recorded_at DESC\nLIMIT 1",
+          "rawSql": "SELECT recorded_at AS time, value AS \"BMI\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_mass_index')\nORDER BY recorded_at DESC\nLIMIT 1",
           "refId": "A"
         }
       ],
-      "title": "Body fat (latest)",
-      "type": "stat",
-      "description": "Latest measurement, regardless of the selected range."
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 5
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kg/m²",
+          "decimals": 1,
+          "min": 0,
+          "max": 40,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EAB839",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 18.5
+              },
+              {
+                "color": "#EAB839",
+                "value": 25
+              },
+              {
+                "color": "red",
+                "value": 30
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdMarkers": true,
+        "showThresholdLabels": false,
+        "sizing": "auto",
+        "orientation": "auto",
+        "minVizWidth": 75,
+        "minVizHeight": 75
       },
       "id": 8,
-      "panels": [],
-      "title": "Heart",
-      "type": "row"
+      "gridPos": {
+        "x": 6,
+        "y": 10,
+        "w": 6,
+        "h": 7
+      }
     },
     {
+      "type": "stat",
+      "title": "Avg HRV (SDNN)",
+      "description": "Average over the selected range; the sparkline shows weekly averages. Blue: no guideline. Cut-offs such as SDNN < 50 ms come from 24-hour Holter recordings and do not apply to short wearable readings (Task Force 1996, https://doi.org/10.1161/01.CIR.93.5.1043; Nunan et al. 2010, https://pubmed.ncbi.nlm.nih.gov/20663071/). Compare against your own baseline.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
       },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('week', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, avg(value) AS \"HRV\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate_variability_sdnn')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
       "fieldConfig": {
         "defaults": {
-          "custom": {
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "never",
-            "spanNulls": false,
-            "barAlignment": 0,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
-          },
+          "unit": "ms",
+          "decimals": 0,
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
-          "unit": "bpm",
-          "decimals": 0
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Average"
-            },
-            "properties": [
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
-                }
+                "color": "blue",
+                "value": null
               }
             ]
           },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "textMode": "value",
+        "wideLayout": true,
+        "showPercentChange": false,
+        "orientation": "auto",
+        "text": {
+          "valueSize": 48
+        }
+      },
+      "id": 9,
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "w": 6,
+        "h": 7
+      }
+    },
+    {
+      "type": "stat",
+      "title": "VO2 max (latest)",
+      "description": "Latest estimate; the sparkline shows the last year, since estimates arrive a few times a month. Blue: published fitness norms depend on age and sex, so this public dashboard shows no bands.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT recorded_at AS time, value AS \"VO2 max\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'vo2_max')\n  AND ($__timeFilter(recorded_at) OR recorded_at = (SELECT max(recorded_at) FROM series_sample WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'vo2_max')))\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: mL/kg/min",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "center",
+        "textMode": "value",
+        "wideLayout": true,
+        "showPercentChange": false,
+        "orientation": "auto",
+        "text": {
+          "valueSize": 48
+        }
+      },
+      "id": 10,
+      "gridPos": {
+        "x": 18,
+        "y": 10,
+        "w": 6,
+        "h": 7
+      },
+      "timeFrom": "1y"
+    },
+    {
+      "type": "row",
+      "title": "Heart",
+      "collapsed": false,
+      "panels": [],
+      "id": 11,
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Heart rate",
+      "description": "Min-max band and average per interval. Blue: heart rate depends on activity, so no single guideline applies.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT $__timeGroupAlias(recorded_at, $__interval),\n  min(value) AS \"Min\",\n  avg(value) AS \"Average\",\n  max(value) AS \"Max\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bpm",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "pointSize": 5,
+            "spanNulls": false,
+            "barAlignment": 0,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisSoftMax": 200,
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": [
           {
             "matcher": {
               "id": "byName",
               "options": "Max"
             },
             "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
-                }
-              },
               {
                 "id": "custom.lineWidth",
                 "value": 0
@@ -541,7 +771,7 @@
               },
               {
                 "id": "custom.fillOpacity",
-                "value": 30
+                "value": 25
               }
             ]
           },
@@ -552,105 +782,41 @@
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
-                }
-              },
-              {
                 "id": "custom.lineWidth",
-                "value": 0
-              },
-              {
-                "id": "custom.fillOpacity",
                 "value": 0
               }
             ]
           }
         ]
       },
-      "gridPos": {
-        "x": 0,
-        "y": 6,
-        "w": 24,
-        "h": 8
-      },
-      "id": 9,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": true
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "multi",
           "sort": "none"
         }
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "time_series",
-          "rawQuery": true,
-          "rawSql": "SELECT $__timeGroupAlias(recorded_at, $__interval),\n  min(value) AS \"Min\",\n  avg(value) AS \"Average\",\n  max(value) AS \"Max\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
-          "refId": "A"
-        }
-      ],
-      "title": "Heart rate",
-      "type": "timeseries"
+      "id": 12,
+      "gridPos": {
+        "x": 0,
+        "y": 18,
+        "w": 24,
+        "h": 8
+      }
     },
     {
+      "type": "timeseries",
+      "title": "Resting heart rate",
+      "description": "Daily average. Bands follow the NEWS2 pulse score: 51-90 green (0 points), 41-50 and 91-110 yellow (1), 111-130 orange (2), 40 or less and 131 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). NEWS2 targets acute care; a resting rate below 60 is common in fit adults (AHA, https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse).",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
       },
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "always",
-            "spanNulls": false,
-            "barAlignment": 0,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#e76624"
-          },
-          "unit": "bpm",
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 14,
-        "w": 12,
-        "h": 7
-      },
-      "id": 10,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        }
-      },
       "targets": [
         {
           "datasource": {
@@ -658,61 +824,98 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, avg(value) AS \"Resting HR\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'resting_heart_rate')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Resting heart rate",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "bpm",
+          "decimals": 0,
           "custom": {
             "drawStyle": "line",
-            "fillOpacity": 10,
             "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "always",
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "axisSoftMin": 40,
+            "axisSoftMax": 100,
+            "thresholdsStyle": {
+              "mode": "dashed+area"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#9887ef"
+            "fixedColor": "blue"
           },
-          "unit": "ms",
-          "decimals": 0
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 41
+              },
+              {
+                "color": "green",
+                "value": 51
+              },
+              {
+                "color": "#EAB839",
+                "value": 91
+              },
+              {
+                "color": "orange",
+                "value": 111
+              },
+              {
+                "color": "red",
+                "value": 131
+              }
+            ]
+          }
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 12,
-        "y": 14,
-        "w": 12,
-        "h": 7
-      },
-      "id": 11,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 13,
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "HRV (SDNN, daily average)",
+      "description": "Blue: no guideline. Cut-offs such as SDNN < 50 ms come from 24-hour Holter recordings and do not apply to short wearable readings (Task Force 1996, https://doi.org/10.1161/01.CIR.93.5.1043; Nunan et al. 2010, https://pubmed.ncbi.nlm.nih.gov/20663071/). Compare against your own baseline.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -721,61 +924,77 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, avg(value) AS \"HRV\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate_variability_sdnn')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "HRV (SDNN, daily average)",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "ms",
+          "decimals": 0,
           "custom": {
             "drawStyle": "line",
-            "fillOpacity": 10,
             "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "always",
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#338ced"
+            "fixedColor": "blue"
           },
-          "unit": "percent",
-          "decimals": 1
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 0,
-        "y": 21,
-        "w": 12,
-        "h": 7
-      },
-      "id": 12,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 14,
+      "gridPos": {
+        "x": 12,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Blood oxygen (daily average)",
+      "description": "Bands follow the NEWS2 SpO2 scale 1: 96% or more green (0 points), 94-95% yellow (1), 92-93% orange (2), 91% or less red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). Wrist oximeters read less accurately than clinical ones. The axis starts at 90% so the bands stay readable.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -784,61 +1003,90 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, avg(value) AS \"SpO2\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'oxygen_saturation')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Blood oxygen (daily average)",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "percent",
+          "decimals": 1,
           "custom": {
             "drawStyle": "line",
-            "fillOpacity": 10,
             "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "always",
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "axisSoftMin": 90,
+            "thresholdsStyle": {
+              "mode": "dashed+area"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00a888"
+            "fixedColor": "blue"
           },
-          "unit": "suffix: br/min",
-          "decimals": 1
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 92
+              },
+              {
+                "color": "#EAB839",
+                "value": 94
+              },
+              {
+                "color": "green",
+                "value": 96
+              }
+            ]
+          },
+          "max": 100
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 12,
-        "y": 21,
-        "w": 12,
-        "h": 7
-      },
-      "id": 13,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 15,
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Respiratory rate (daily average)",
+      "description": "Bands follow the NEWS2 respiration score: 12-20 green (0 points), 9-11 yellow (1), 21-24 orange (2), 8 or less and 25 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -847,74 +1095,107 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, avg(value) AS \"Respiratory rate\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'respiratory_rate')\n  AND $__timeFilter(recorded_at)\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Respiratory rate (daily average)",
-      "type": "timeseries"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 28
-      },
-      "id": 14,
-      "panels": [],
-      "title": "Activity",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "suffix: br/min",
+          "decimals": 1,
           "custom": {
-            "drawStyle": "bars",
-            "fillOpacity": 80,
+            "drawStyle": "line",
             "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "never",
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "axisSoftMax": 30,
+            "thresholdsStyle": {
+              "mode": "dashed+area"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#338ced"
+            "fixedColor": "blue"
           },
-          "unit": "none",
-          "decimals": 0
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 9
+              },
+              {
+                "color": "green",
+                "value": 12
+              },
+              {
+                "color": "orange",
+                "value": 21
+              },
+              {
+                "color": "red",
+                "value": 25
+              }
+            ]
+          },
+          "min": 0
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 0,
-        "y": 29,
-        "w": 8,
-        "h": 8
-      },
-      "id": 15,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 16,
+      "gridPos": {
+        "x": 12,
+        "y": 34,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "row",
+      "title": "Activity",
+      "collapsed": false,
+      "panels": [],
+      "id": 17,
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Steps per day",
+      "description": "Per JST day, the larger of Apple Watch and iPhone counts; today is partial. Bands: under 5,000 red (sedentary), 5,000-7,999 yellow, 8,000 or more green. Sources: MHLW Physical Activity Guide 2023, about 8,000 steps/day or more for adults (https://www.mhlw.go.jp/content/001204942.pdf); Tudor-Locke & Bassett 2004, under 5,000 steps/day = sedentary (https://pubmed.ncbi.nlm.nih.gov/14715035/).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -923,61 +1204,86 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT time, max(total) AS \"Steps\"\nFROM (\n  SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, data_source_id, sum(value) AS total\n  FROM series_sample\n  WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'steps')\n    AND is_daily_total IS NOT TRUE\n    AND $__timeFilter(recorded_at)\n  GROUP BY 1, 2\n) per_source\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Steps per day",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "locale",
+          "decimals": 0,
           "custom": {
             "drawStyle": "bars",
-            "fillOpacity": 80,
-            "lineWidth": 2,
-            "pointSize": 8,
+            "lineWidth": 1,
+            "fillOpacity": 60,
             "showPoints": "never",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "axisSoftMax": 12000,
+            "thresholdsStyle": {
+              "mode": "dashed+area"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#e76624"
+            "fixedColor": "blue"
           },
-          "unit": "kcal",
-          "decimals": 0
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 5000
+              },
+              {
+                "color": "green",
+                "value": 8000
+              }
+            ]
+          },
+          "min": 0
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 8,
-        "y": 29,
-        "w": 8,
-        "h": 8
-      },
-      "id": 16,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 18,
+      "gridPos": {
+        "x": 0,
+        "y": 43,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Active energy per day",
+      "description": "Per JST day, the larger of Apple Watch and iPhone totals. Blue: no guideline sets a daily energy target.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -986,61 +1292,77 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT time, max(total) AS \"Active energy\"\nFROM (\n  SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, data_source_id, sum(value) AS total\n  FROM series_sample\n  WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'active_energy')\n    AND is_daily_total IS NOT TRUE\n    AND $__timeFilter(recorded_at)\n  GROUP BY 1, 2\n) per_source\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Active energy per day",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "kcal",
+          "decimals": 0,
           "custom": {
             "drawStyle": "bars",
-            "fillOpacity": 80,
-            "lineWidth": 2,
-            "pointSize": 8,
+            "lineWidth": 1,
+            "fillOpacity": 60,
             "showPoints": "never",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00a888"
+            "fixedColor": "blue"
           },
-          "unit": "lengthkm",
-          "decimals": 1
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 16,
-        "y": 29,
-        "w": 8,
-        "h": 8
-      },
-      "id": 17,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 19,
+      "gridPos": {
+        "x": 8,
+        "y": 43,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Walking + running distance per day",
+      "description": "Per JST day, the larger of Apple Watch and iPhone totals. Blue: no guideline sets a daily distance.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -1049,53 +1371,156 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT time, max(total) / 1000 AS \"Distance\"\nFROM (\n  SELECT date_trunc('day', recorded_at AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, data_source_id, sum(value) AS total\n  FROM series_sample\n  WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'distance_walking_running')\n    AND is_daily_total IS NOT TRUE\n    AND $__timeFilter(recorded_at)\n  GROUP BY 1, 2\n) per_source\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Walking + running distance per day",
-      "type": "timeseries"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 37
+      "fieldConfig": {
+        "defaults": {
+          "unit": "lengthkm",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 60,
+            "showPoints": "never",
+            "pointSize": 5,
+            "spanNulls": false,
+            "barAlignment": 0,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
       },
-      "id": 18,
-      "panels": [],
-      "title": "Sleep",
-      "type": "row"
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "id": 20,
+      "gridPos": {
+        "x": 16,
+        "y": 43,
+        "w": 8,
+        "h": 8
+      }
     },
     {
+      "type": "row",
+      "title": "Sleep",
+      "collapsed": false,
+      "panels": [],
+      "id": 21,
+      "gridPos": {
+        "x": 0,
+        "y": 51,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Sleep per night",
+      "description": "Stacked stages per wake-up day (JST), naps included; the bar height is total sleep. Awake time appears only in the tooltip. Stages use one blue ramp, darker = deeper; gray = sessions without stage data. Bands: under 6 h red, 6-7 h yellow, 7-9 h green, 9-10 h yellow, over 10 h red. Sources: AASM/SRS adult consensus, 7 h or more (Watson et al. 2015, https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/); National Sleep Foundation ages 26-64: 7-9 h recommended, 6 or 10 h may be appropriate, under 6 or over 10 h not recommended (Hirshkowitz et al. 2015, https://pubmed.ncbi.nlm.nih.gov/29073398/).",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
       },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT date_trunc('day', e.end_datetime AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time,\n  sum(coalesce(sd.sleep_deep_minutes, 0)) / 60.0 AS \"Deep\",\n  sum(coalesce(sd.sleep_light_minutes, 0)) / 60.0 AS \"Core\",\n  sum(coalesce(sd.sleep_rem_minutes, 0)) / 60.0 AS \"REM\",\n  sum(coalesce(sd.sleep_awake_minutes, 0)) / 60.0 AS \"Awake\",\n  sum(greatest(sd.sleep_total_duration_minutes - coalesce(sd.sleep_deep_minutes, 0) - coalesce(sd.sleep_light_minutes, 0) - coalesce(sd.sleep_rem_minutes, 0), 0)) / 60.0 AS \"Asleep (no stages)\"\nFROM event_record e\nJOIN sleep_details sd ON sd.record_id = e.id\nWHERE e.category = 'sleep'\n  AND $__timeFilter(e.end_datetime)\nGROUP BY 1\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
       "fieldConfig": {
         "defaults": {
+          "unit": "h",
+          "decimals": 1,
           "custom": {
             "drawStyle": "bars",
+            "lineWidth": 1,
             "fillOpacity": 90,
-            "lineWidth": 2,
-            "pointSize": 8,
             "showPoints": "never",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "normal",
               "group": "A"
+            },
+            "axisSoftMax": 10,
+            "thresholdsStyle": {
+              "mode": "dashed+area"
             }
           },
           "color": {
-            "mode": "palette-classic"
+            "mode": "fixed",
+            "fixedColor": "blue"
           },
-          "unit": "h",
-          "decimals": 1
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 6
+              },
+              {
+                "color": "green",
+                "value": 7
+              },
+              {
+                "color": "#EAB839",
+                "value": 9
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          },
+          "min": 0
         },
         "overrides": [
           {
@@ -1108,7 +1533,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#338ced"
+                  "fixedColor": "dark-blue"
                 }
               }
             ]
@@ -1123,7 +1548,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#00a888"
+                  "fixedColor": "blue"
                 }
               }
             ]
@@ -1138,22 +1563,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#9887ef"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Awake"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#e76624"
+                  "fixedColor": "super-light-blue"
                 }
               }
             ]
@@ -1172,93 +1582,53 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Awake"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "viz": true,
+                  "legend": true,
+                  "tooltip": false
+                }
+              }
+            ]
           }
         ]
       },
-      "gridPos": {
-        "x": 0,
-        "y": 38,
-        "w": 16,
-        "h": 9
-      },
-      "id": 19,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": true
+          "showLegend": true,
+          "calcs": []
         },
         "tooltip": {
           "mode": "multi",
           "sort": "none"
         }
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "time_series",
-          "rawQuery": true,
-          "rawSql": "SELECT date_trunc('day', e.end_datetime AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time,\n  sum(coalesce(sd.sleep_deep_minutes, 0)) / 60.0 AS \"Deep\",\n  sum(coalesce(sd.sleep_light_minutes, 0)) / 60.0 AS \"Core\",\n  sum(coalesce(sd.sleep_rem_minutes, 0)) / 60.0 AS \"REM\",\n  sum(coalesce(sd.sleep_awake_minutes, 0)) / 60.0 AS \"Awake\",\n  sum(greatest(sd.sleep_total_duration_minutes - coalesce(sd.sleep_deep_minutes, 0) - coalesce(sd.sleep_light_minutes, 0) - coalesce(sd.sleep_rem_minutes, 0), 0)) / 60.0 AS \"Asleep (no stages)\"\nFROM event_record e\nJOIN sleep_details sd ON sd.record_id = e.id\nWHERE e.category = 'sleep'\n  AND $__timeFilter(e.end_datetime)\nGROUP BY 1\nORDER BY 1",
-          "refId": "A"
-        }
-      ],
-      "title": "Sleep per night",
-      "type": "timeseries",
-      "description": "Summed per wake-up day (JST), naps included. Older or short sessions without stage data show as \"Asleep (no stages)\"."
+      "id": 22,
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 16,
+        "h": 9
+      }
     },
     {
+      "type": "timeseries",
+      "title": "Sleep score",
+      "description": "Open Wearables' own 0-100 score of the longest sleep each wake-up day. Blue: the score has no published bands.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
       },
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "always",
-            "spanNulls": false,
-            "barAlignment": 0,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            }
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#9887ef"
-          },
-          "min": 0,
-          "max": 100,
-          "unit": "none",
-          "decimals": 0
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "x": 16,
-        "y": 38,
-        "w": 8,
-        "h": 9
-      },
-      "id": 20,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        }
-      },
       "targets": [
         {
           "datasource": {
@@ -1266,75 +1636,91 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT time, score AS \"Sleep score\"\nFROM (\n  SELECT DISTINCT ON (1) date_trunc('day', e.end_datetime AT TIME ZONE 'Asia/Tokyo') AT TIME ZONE 'Asia/Tokyo' AS time, hs.value AS score\n  FROM health_score hs\n  JOIN event_record e ON e.id = hs.event_record_id\n  WHERE hs.category = 'sleep'\n    AND $__timeFilter(e.end_datetime)\n  ORDER BY 1, e.duration_seconds DESC\n) nights\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Sleep score",
-      "type": "timeseries",
-      "description": "Open Wearables' internal score of the longest sleep each wake-up day."
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 47
-      },
-      "id": 28,
-      "panels": [],
-      "title": "Body",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "none",
+          "decimals": 0,
           "custom": {
             "drawStyle": "line",
-            "fillOpacity": 10,
             "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "always",
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00a888"
+            "fixedColor": "blue"
           },
-          "unit": "masskg",
-          "decimals": 1
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "min": 0,
+          "max": 100
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 0,
-        "y": 48,
-        "w": 12,
-        "h": 8
-      },
-      "id": 29,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 23,
+      "gridPos": {
+        "x": 16,
+        "y": 52,
+        "w": 8,
+        "h": 9
+      }
+    },
+    {
+      "type": "row",
+      "title": "Body",
+      "collapsed": false,
+      "panels": [],
+      "id": 24,
+      "gridPos": {
+        "x": 0,
+        "y": 61,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Weight",
+      "description": "Each measurement. Manual Apple Health entries are hidden on days the OMRON scale also measured. Blue: weight alone has no guideline; see BMI.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -1343,62 +1729,78 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT s.recorded_at AS time, s.value AS \"Weight\"\nFROM series_sample s\nJOIN data_source ds ON ds.id = s.data_source_id\nWHERE s.series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'weight')\n  AND $__timeFilter(s.recorded_at)\n  AND (ds.source = 'omron connect' OR NOT EXISTS (\n    SELECT 1 FROM series_sample o\n    JOIN data_source ods ON ods.id = o.data_source_id\n    WHERE ods.source = 'omron connect'\n      AND o.series_type_definition_id = s.series_type_definition_id\n      AND (o.recorded_at AT TIME ZONE 'Asia/Tokyo')::date = (s.recorded_at AT TIME ZONE 'Asia/Tokyo')::date\n  ))\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Weight",
-      "type": "timeseries",
-      "description": "Each measurement. Manual Apple Health entries are hidden on days the OMRON scale also measured."
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "masskg",
+          "decimals": 1,
           "custom": {
             "drawStyle": "line",
-            "fillOpacity": 10,
             "lineWidth": 2,
-            "pointSize": 8,
-            "showPoints": "always",
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#9887ef"
+            "fixedColor": "blue"
           },
-          "unit": "percent",
-          "decimals": 1
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 12,
-        "y": 48,
-        "w": 12,
-        "h": 8
-      },
-      "id": 30,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
+      },
+      "id": 25,
+      "gridPos": {
+        "x": 0,
+        "y": 62,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "BMI",
+      "description": "Same measurements as Weight. Bands: 18.5-24.9 green (normal), under 18.5 yellow (underweight), 25-29.9 yellow (WHO overweight; JASSO obesity class 1), 30 or more red (WHO obesity). Sources: WHO (https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index), JASSO (http://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -1407,34 +1809,267 @@
             "uid": "open-wearables"
           },
           "editorMode": "code",
-          "format": "time_series",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT s.recorded_at AS time, s.value AS \"BMI\"\nFROM series_sample s\nJOIN data_source ds ON ds.id = s.data_source_id\nWHERE s.series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_mass_index')\n  AND $__timeFilter(s.recorded_at)\n  AND (ds.source = 'omron connect' OR NOT EXISTS (\n    SELECT 1 FROM series_sample o\n    JOIN data_source ods ON ods.id = o.data_source_id\n    WHERE ods.source = 'omron connect'\n      AND o.series_type_definition_id = s.series_type_definition_id\n      AND (o.recorded_at AT TIME ZONE 'Asia/Tokyo')::date = (s.recorded_at AT TIME ZONE 'Asia/Tokyo')::date\n  ))\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: kg/m²",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
+            "spanNulls": false,
+            "barAlignment": 0,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "axisSoftMin": 15,
+            "axisSoftMax": 30,
+            "thresholdsStyle": {
+              "mode": "dashed+area"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#EAB839",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 18.5
+              },
+              {
+                "color": "#EAB839",
+                "value": 25
+              },
+              {
+                "color": "red",
+                "value": 30
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "id": 26,
+      "gridPos": {
+        "x": 8,
+        "y": 62,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Body fat",
+      "description": "Each OMRON scale measurement. Blue: no clinical body-fat cut-off exists (Gallagher et al. 2000, https://pubmed.ncbi.nlm.nih.gov/10966886/).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
           "rawQuery": true,
           "rawSql": "SELECT s.recorded_at AS time, s.value AS \"Body fat\"\nFROM series_sample s\nJOIN data_source ds ON ds.id = s.data_source_id\nWHERE s.series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_fat_percentage')\n  AND $__timeFilter(s.recorded_at)\n  AND (ds.source = 'omron connect' OR NOT EXISTS (\n    SELECT 1 FROM series_sample o\n    JOIN data_source ods ON ods.id = o.data_source_id\n    WHERE ods.source = 'omron connect'\n      AND o.series_type_definition_id = s.series_type_definition_id\n      AND (o.recorded_at AT TIME ZONE 'Asia/Tokyo')::date = (s.recorded_at AT TIME ZONE 'Asia/Tokyo')::date\n  ))\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Body fat",
-      "type": "timeseries",
-      "description": "Each OMRON scale measurement."
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 56
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "auto",
+            "pointSize": 5,
+            "spanNulls": false,
+            "barAlignment": 0,
+            "gradientMode": "none",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
       },
-      "id": 21,
-      "panels": [],
-      "title": "Workouts",
-      "type": "row"
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "id": 27,
+      "gridPos": {
+        "x": 16,
+        "y": 62,
+        "w": 8,
+        "h": 8
+      }
     },
     {
+      "type": "row",
+      "title": "Workouts",
+      "collapsed": false,
+      "panels": [],
+      "id": 28,
+      "gridPos": {
+        "x": 0,
+        "y": 70,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Workouts",
+      "description": "Workouts in the selected range. Blue: Apple Watch logs only started workouts, so this cannot be compared with weekly activity guidelines.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
       },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT count(*) AS \"Workouts\"\nFROM event_record\nWHERE category = 'workout'\n  AND $__timeFilter(start_datetime)",
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "wideLayout": true,
+        "showPercentChange": false,
+        "orientation": "auto",
+        "text": {
+          "valueSize": 48
+        }
+      },
+      "id": 29,
+      "gridPos": {
+        "x": 0,
+        "y": 71,
+        "w": 4,
+        "h": 7
+      }
+    },
+    {
+      "type": "table",
+      "title": "Workouts",
+      "description": "Workouts in the selected range, newest first.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT e.start_datetime AS \"Start\",\n  initcap(replace(e.type, '_', ' ')) AS \"Type\",\n  e.duration_seconds AS \"Duration\",\n  wd.distance / 1000 AS \"Distance\",\n  wd.energy_burned AS \"Energy\",\n  wd.heart_rate_avg AS \"Avg HR\",\n  wd.heart_rate_max AS \"Max HR\",\n  wd.total_elevation_gain AS \"Elevation gain\"\nFROM event_record e\nLEFT JOIN workout_details wd ON wd.record_id = e.id\nWHERE e.category = 'workout'\n  AND $__timeFilter(e.start_datetime)\nORDER BY e.start_datetime DESC",
+          "refId": "A"
+        }
+      ],
       "fieldConfig": {
         "defaults": {},
         "overrides": [
@@ -1525,19 +2160,53 @@
                 "value": 0
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Start"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
           }
         ]
       },
-      "gridPos": {
-        "x": 0,
-        "y": 57,
-        "w": 24,
-        "h": 7
-      },
-      "id": 22,
       "options": {
         "cellHeight": "sm",
         "showHeader": true
+      },
+      "id": 30,
+      "gridPos": {
+        "x": 4,
+        "y": 71,
+        "w": 20,
+        "h": 7
+      }
+    },
+    {
+      "type": "row",
+      "title": "Sync",
+      "collapsed": false,
+      "panels": [],
+      "id": 31,
+      "gridPos": {
+        "x": 0,
+        "y": 78,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "table",
+      "title": "Data freshness",
+      "description": "Newest sample per type regardless of the selected range. \"Newest sample age\" includes time the watch was off-wrist; \"Since last receive\" is the time since the last background sync delivered this type.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -1548,31 +2217,10 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT e.start_datetime AS \"Start\",\n  initcap(replace(e.type, '_', ' ')) AS \"Type\",\n  e.duration_seconds AS \"Duration\",\n  wd.distance / 1000 AS \"Distance\",\n  wd.energy_burned AS \"Energy\",\n  wd.heart_rate_avg AS \"Avg HR\",\n  wd.heart_rate_max AS \"Max HR\",\n  wd.total_elevation_gain AS \"Elevation gain\"\nFROM event_record e\nLEFT JOIN workout_details wd ON wd.record_id = e.id\nWHERE e.category = 'workout'\n  AND $__timeFilter(e.start_datetime)\nORDER BY e.start_datetime DESC",
+          "rawSql": "SELECT d.code AS \"Type\",\n  max(s.recorded_at) AS \"Latest measured\",\n  max(s.created_at) AS \"Latest received\",\n  extract(epoch FROM now() - max(s.recorded_at)) AS \"Newest sample age\",\n  extract(epoch FROM now() - max(s.created_at)) AS \"Since last receive\"\nFROM series_type_definition d\nJOIN series_sample s ON s.series_type_definition_id = d.id\nWHERE d.code IN ('heart_rate', 'steps', 'resting_heart_rate', 'heart_rate_variability_sdnn')\nGROUP BY d.code\nORDER BY d.code",
           "refId": "A"
         }
       ],
-      "title": "Workouts",
-      "type": "table"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 64
-      },
-      "id": 23,
-      "panels": [],
-      "title": "Sync",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {},
         "overrides": [
@@ -1599,19 +2247,40 @@
                 "value": "dtdurations"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Type"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 210
+              }
+            ]
           }
         ]
       },
-      "gridPos": {
-        "x": 0,
-        "y": 65,
-        "w": 12,
-        "h": 7
-      },
-      "id": 24,
       "options": {
         "cellHeight": "sm",
         "showHeader": true
+      },
+      "id": 32,
+      "gridPos": {
+        "x": 0,
+        "y": 79,
+        "w": 24,
+        "h": 6
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Heart rate sync delay",
+      "description": "For samples received in each interval, how old the newest heart rate sample was when it arrived (received - measured). The axis stops at 1 hour: a history import delivers only old samples and reaches months, which would flatten normal syncs. Hover a clipped point for its value. Blue: no target is defined.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
       },
       "targets": [
         {
@@ -1622,94 +2291,68 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT d.code AS \"Type\",\n  max(s.recorded_at) AS \"Latest measured\",\n  max(s.created_at) AS \"Latest received\",\n  extract(epoch FROM now() - max(s.recorded_at)) AS \"Newest sample age\",\n  extract(epoch FROM now() - max(s.created_at)) AS \"Since last receive\"\nFROM series_type_definition d\nJOIN series_sample s ON s.series_type_definition_id = d.id\nWHERE d.code IN ('heart_rate', 'steps', 'resting_heart_rate', 'heart_rate_variability_sdnn')\nGROUP BY d.code\nORDER BY d.code",
+          "rawSql": "SELECT $__timeGroupAlias(created_at, $__interval),\n  min(extract(epoch FROM created_at - recorded_at)) / 60 AS \"Freshest heart rate sample\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate')\n  AND $__timeFilter(created_at)\nGROUP BY 1\nORDER BY 1",
           "refId": "A"
         }
       ],
-      "title": "Data freshness",
-      "type": "table",
-      "description": "Newest sample per type regardless of the selected range. \"Newest sample age\" includes time the watch was off-wrist; \"Since last receive\" is the time since the last background sync delivered this type."
-    },
-    {
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
       "fieldConfig": {
         "defaults": {
+          "unit": "m",
+          "decimals": 0,
           "custom": {
             "drawStyle": "line",
-            "fillOpacity": 10,
             "lineWidth": 2,
-            "pointSize": 8,
+            "fillOpacity": 0,
             "showPoints": "always",
+            "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
+            "gradientMode": "none",
             "stacking": {
               "mode": "none",
               "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
             }
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "#338ced"
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
           },
           "min": 0,
-          "unit": "s",
-          "decimals": 0
+          "max": 60
         },
         "overrides": []
       },
-      "gridPos": {
-        "x": 12,
-        "y": 65,
-        "w": 12,
-        "h": 7
-      },
-      "id": 25,
       "options": {
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
           "sort": "none"
         }
       },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "time_series",
-          "rawQuery": true,
-          "rawSql": "SELECT $__timeGroupAlias(created_at, $__interval),\n  min(extract(epoch FROM created_at - recorded_at)) AS \"Freshest heart rate sample\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'heart_rate')\n  AND $__timeFilter(created_at)\nGROUP BY 1\nORDER BY 1",
-          "refId": "A"
-        }
-      ],
-      "title": "Heart rate sync delay",
-      "type": "timeseries",
-      "description": "For samples received in each interval, how old the newest heart rate sample was when it arrived (received - measured)."
+      "id": 33,
+      "gridPos": {
+        "x": 0,
+        "y": 85,
+        "w": 24,
+        "h": 7
+      }
     }
-  ],
-  "preload": false,
-  "refresh": "",
-  "schemaVersion": 42,
-  "tags": [],
-  "templating": {
-    "list": []
-  },
-  "time": {
-    "from": "now-30d",
-    "to": "now"
-  },
-  "timepicker": {},
-  "timezone": "",
-  "title": "Services / Open Wearables",
-  "uid": "services-open-wearables",
-  "version": 1
+  ]
 }

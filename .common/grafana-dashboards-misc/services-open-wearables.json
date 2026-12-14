@@ -58,7 +58,7 @@
       "gridPos": {
         "x": 0,
         "y": 1,
-        "w": 4,
+        "w": 3,
         "h": 4
       },
       "id": 2,
@@ -109,9 +109,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 4,
+        "x": 3,
         "y": 1,
-        "w": 4,
+        "w": 3,
         "h": 4
       },
       "id": 3,
@@ -162,9 +162,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 8,
+        "x": 6,
         "y": 1,
-        "w": 4,
+        "w": 3,
         "h": 4
       },
       "id": 4,
@@ -194,7 +194,7 @@
           "refId": "A"
         }
       ],
-      "title": "Resting heart rate",
+      "title": "Resting HR",
       "type": "stat",
       "description": "Average over the selected range."
     },
@@ -215,9 +215,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 12,
+        "x": 9,
         "y": 1,
-        "w": 4,
+        "w": 3,
         "h": 4
       },
       "id": 5,
@@ -268,9 +268,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 16,
+        "x": 12,
         "y": 1,
-        "w": 4,
+        "w": 3,
         "h": 4
       },
       "id": 6,
@@ -321,9 +321,9 @@
         "overrides": []
       },
       "gridPos": {
-        "x": 20,
+        "x": 15,
         "y": 1,
-        "w": 4,
+        "w": 3,
         "h": 4
       },
       "id": 7,
@@ -356,6 +356,112 @@
       "title": "Workouts",
       "type": "stat",
       "description": "Workouts in the selected range."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "masskg",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 1,
+        "w": 3,
+        "h": 4
+      },
+      "id": 26,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT recorded_at AS time, value AS \"Weight\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'weight')\nORDER BY recorded_at DESC\nLIMIT 1",
+          "refId": "A"
+        }
+      ],
+      "title": "Weight (latest)",
+      "type": "stat",
+      "description": "Latest measurement, regardless of the selected range."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "unit": "percent",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 21,
+        "y": 1,
+        "w": 3,
+        "h": 4
+      },
+      "id": 27,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT recorded_at AS time, value AS \"Body fat\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_fat_percentage')\nORDER BY recorded_at DESC\nLIMIT 1",
+          "refId": "A"
+        }
+      ],
+      "title": "Body fat (latest)",
+      "type": "stat",
+      "description": "Latest measurement, regardless of the selected range."
     },
     {
       "collapsed": false,
@@ -1178,6 +1284,147 @@
         "x": 0,
         "y": 47
       },
+      "id": 28,
+      "panels": [],
+      "title": "Body",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "pointSize": 8,
+            "showPoints": "always",
+            "spanNulls": false,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00a888"
+          },
+          "unit": "masskg",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "id": 29,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT s.recorded_at AS time, s.value AS \"Weight\"\nFROM series_sample s\nJOIN data_source ds ON ds.id = s.data_source_id\nWHERE s.series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'weight')\n  AND $__timeFilter(s.recorded_at)\n  AND (ds.source = 'omron connect' OR NOT EXISTS (\n    SELECT 1 FROM series_sample o\n    JOIN data_source ods ON ods.id = o.data_source_id\n    WHERE ods.source = 'omron connect'\n      AND o.series_type_definition_id = s.series_type_definition_id\n      AND (o.recorded_at AT TIME ZONE 'Asia/Tokyo')::date = (s.recorded_at AT TIME ZONE 'Asia/Tokyo')::date\n  ))\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "title": "Weight",
+      "type": "timeseries",
+      "description": "Each measurement. Manual Apple Health entries are hidden on days the OMRON scale also measured."
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "open-wearables"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "pointSize": 8,
+            "showPoints": "always",
+            "spanNulls": false,
+            "barAlignment": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#9887ef"
+          },
+          "unit": "percent",
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 48,
+        "w": 12,
+        "h": 8
+      },
+      "id": 30,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "open-wearables"
+          },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT s.recorded_at AS time, s.value AS \"Body fat\"\nFROM series_sample s\nJOIN data_source ds ON ds.id = s.data_source_id\nWHERE s.series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_fat_percentage')\n  AND $__timeFilter(s.recorded_at)\n  AND (ds.source = 'omron connect' OR NOT EXISTS (\n    SELECT 1 FROM series_sample o\n    JOIN data_source ods ON ods.id = o.data_source_id\n    WHERE ods.source = 'omron connect'\n      AND o.series_type_definition_id = s.series_type_definition_id\n      AND (o.recorded_at AT TIME ZONE 'Asia/Tokyo')::date = (s.recorded_at AT TIME ZONE 'Asia/Tokyo')::date\n  ))\nORDER BY 1",
+          "refId": "A"
+        }
+      ],
+      "title": "Body fat",
+      "type": "timeseries",
+      "description": "Each OMRON scale measurement."
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 56
+      },
       "id": 21,
       "panels": [],
       "title": "Workouts",
@@ -1283,7 +1530,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 48,
+        "y": 57,
         "w": 24,
         "h": 7
       },
@@ -1314,7 +1561,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 55
+        "y": 64
       },
       "id": 23,
       "panels": [],
@@ -1357,7 +1604,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 56,
+        "y": 65,
         "w": 12,
         "h": 7
       },
@@ -1415,7 +1662,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 56,
+        "y": 65,
         "w": 12,
         "h": 7
       },

@@ -41,41 +41,25 @@
   "title": "Services / Open Wearables",
   "uid": "services-open-wearables",
   "version": 1,
-  "description": "Apple Health data synced into Open Wearables. Colors: green = within the guideline, yellow = borderline, orange = clearly outside, red = far outside or not recommended, blue = measured value with no guideline. Each panel description cites its source.",
+  "description": "Apple Health data from Open Wearables, for spotting days and trends outside health guidelines.",
   "panels": [
     {
-      "type": "text",
-      "title": "",
-      "transparent": true,
-      "options": {
-        "mode": "markdown",
-        "content": "**Colors** · <span style=\"color:#73BF69\">green</span>: within the guideline · <span style=\"color:#EAB839\">yellow</span>: borderline · <span style=\"color:#FF9830\">orange</span>: clearly outside · <span style=\"color:#F2495C\">red</span>: far outside or not recommended · <span style=\"color:#5794F2\">blue</span>: measured value with no guideline. Each panel's ⓘ names its source."
-      },
-      "id": 1,
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 24,
-        "h": 2
-      }
-    },
-    {
       "type": "row",
-      "title": "Summary",
+      "title": "Averages",
       "collapsed": false,
       "panels": [],
       "id": 2,
       "gridPos": {
         "x": 0,
-        "y": 2,
+        "y": 0,
         "w": 24,
         "h": 1
       }
     },
     {
       "type": "gauge",
-      "title": "Avg sleep / night",
-      "description": "Average total sleep per wake-up day. Bands: under 6 h red, 6-7 h yellow, 7-9 h green, 9-10 h yellow, over 10 h red. Sources: AASM/SRS adult consensus, 7 h or more (Watson et al. 2015, https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/); National Sleep Foundation ages 26-64: 7-9 h recommended, 6 or 10 h may be appropriate, under 6 or over 10 h not recommended (Hirshkowitz et al. 2015, https://pubmed.ncbi.nlm.nih.gov/29073398/).",
+      "title": "Sleep / night",
+      "description": "AASM/NSF",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -148,15 +132,15 @@
       "id": 3,
       "gridPos": {
         "x": 0,
-        "y": 3,
+        "y": 1,
         "w": 6,
         "h": 7
       }
     },
     {
       "type": "gauge",
-      "title": "Avg steps / day",
-      "description": "Average of complete JST days; per day, the larger of Apple Watch and iPhone counts. Bands: under 5,000 red (sedentary), 5,000-7,999 yellow, 8,000 or more green. Sources: MHLW Physical Activity Guide 2023, about 8,000 steps/day or more for adults (https://www.mhlw.go.jp/content/001204942.pdf); Tudor-Locke & Bassett 2004, under 5,000 steps/day = sedentary (https://pubmed.ncbi.nlm.nih.gov/14715035/).",
+      "title": "Steps / day",
+      "description": "MHLW/Tudor-Locke",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -221,15 +205,15 @@
       "id": 4,
       "gridPos": {
         "x": 6,
-        "y": 3,
+        "y": 1,
         "w": 6,
         "h": 7
       }
     },
     {
       "type": "gauge",
-      "title": "Avg resting heart rate",
-      "description": "Average over the selected range. Bands follow the NEWS2 pulse score: 51-90 green (0 points), 41-50 and 91-110 yellow (1), 111-130 orange (2), 40 or less and 131 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). NEWS2 targets acute care; a resting rate below 60 is common in fit adults (AHA, https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse).",
+      "title": "Resting heart rate",
+      "description": "NEWS2",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -276,10 +260,6 @@
                 "value": 91
               },
               {
-                "color": "orange",
-                "value": 111
-              },
-              {
                 "color": "red",
                 "value": 131
               }
@@ -306,15 +286,15 @@
       "id": 5,
       "gridPos": {
         "x": 12,
-        "y": 3,
+        "y": 1,
         "w": 6,
         "h": 7
       }
     },
     {
       "type": "gauge",
-      "title": "Avg respiratory rate",
-      "description": "Average over the selected range. Bands follow the NEWS2 respiration score: 12-20 green (0 points), 9-11 yellow (1), 21-24 orange (2), 8 or less and 25 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf).",
+      "title": "Respiratory rate",
+      "description": "NEWS2",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -357,7 +337,7 @@
                 "value": 12
               },
               {
-                "color": "orange",
+                "color": "#EAB839",
                 "value": 21
               },
               {
@@ -387,15 +367,15 @@
       "id": 6,
       "gridPos": {
         "x": 18,
-        "y": 3,
+        "y": 1,
         "w": 6,
         "h": 7
       }
     },
     {
       "type": "gauge",
-      "title": "Avg blood oxygen",
-      "description": "Average over the selected range. Bands follow the NEWS2 SpO2 scale 1: 96% or more green (0 points), 94-95% yellow (1), 92-93% orange (2), 91% or less red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). Wrist oximeters read less accurately than clinical ones.",
+      "title": "Blood oxygen",
+      "description": "NEWS2",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -430,12 +410,8 @@
                 "value": null
               },
               {
-                "color": "orange",
-                "value": 92
-              },
-              {
                 "color": "#EAB839",
-                "value": 94
+                "value": 92
               },
               {
                 "color": "green",
@@ -464,15 +440,15 @@
       "id": 7,
       "gridPos": {
         "x": 0,
-        "y": 10,
+        "y": 8,
         "w": 6,
         "h": 7
       }
     },
     {
       "type": "gauge",
-      "title": "BMI (latest)",
-      "description": "Latest measurement, regardless of the selected range. Bands: 18.5-24.9 green (normal), under 18.5 yellow (underweight), 25-29.9 yellow (WHO overweight; JASSO obesity class 1), 30 or more red (WHO obesity). Sources: WHO (https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index), JASSO (http://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf).",
+      "title": "BMI",
+      "description": "WHO/JASSO",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -486,7 +462,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT recorded_at AS time, value AS \"BMI\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_mass_index')\nORDER BY recorded_at DESC\nLIMIT 1",
+          "rawSql": "SELECT s.recorded_at AS time, s.value AS \"BMI\"\nFROM series_sample s\nJOIN data_source ds ON ds.id = s.data_source_id\nWHERE s.series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'body_mass_index')\n  AND $__timeFilter(s.recorded_at)\n  AND (ds.source = 'omron connect' OR NOT EXISTS (\n    SELECT 1 FROM series_sample o\n    JOIN data_source ods ON ods.id = o.data_source_id\n    WHERE ods.source = 'omron connect'\n      AND o.series_type_definition_id = s.series_type_definition_id\n      AND (o.recorded_at AT TIME ZONE 'Asia/Tokyo')::date = (s.recorded_at AT TIME ZONE 'Asia/Tokyo')::date\n  ))\nORDER BY 1",
           "refId": "A"
         }
       ],
@@ -526,7 +502,7 @@
       "options": {
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "mean"
           ],
           "fields": "",
           "values": false
@@ -541,15 +517,14 @@
       "id": 8,
       "gridPos": {
         "x": 6,
-        "y": 10,
+        "y": 8,
         "w": 6,
         "h": 7
       }
     },
     {
       "type": "stat",
-      "title": "Avg HRV (SDNN)",
-      "description": "Average of every reading in the selected range; the sparkline shows each reading. Blue: no guideline. Cut-offs such as SDNN < 50 ms come from 24-hour Holter recordings and do not apply to short wearable readings (Task Force 1996, https://doi.org/10.1161/01.CIR.93.5.1043; Nunan et al. 2010, https://pubmed.ncbi.nlm.nih.gov/20663071/). Compare against your own baseline.",
+      "title": "HRV (SDNN)",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -572,13 +547,14 @@
           "unit": "ms",
           "decimals": 0,
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -595,7 +571,7 @@
           "fields": "",
           "values": false
         },
-        "colorMode": "value",
+        "colorMode": "none",
         "graphMode": "area",
         "justifyMode": "center",
         "textMode": "value",
@@ -609,15 +585,14 @@
       "id": 9,
       "gridPos": {
         "x": 12,
-        "y": 10,
+        "y": 8,
         "w": 6,
         "h": 7
       }
     },
     {
       "type": "stat",
-      "title": "VO2 max (latest)",
-      "description": "Latest estimate; the sparkline shows the last year, since estimates arrive a few times a month. Blue: published fitness norms depend on age and sex, so this public dashboard shows no bands.",
+      "title": "VO2 max",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -631,7 +606,7 @@
           "editorMode": "code",
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT recorded_at AS time, value AS \"VO2 max\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'vo2_max')\n  AND ($__timeFilter(recorded_at) OR recorded_at = (SELECT max(recorded_at) FROM series_sample WHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'vo2_max')))\nORDER BY 1",
+          "rawSql": "SELECT recorded_at AS time, value AS \"VO2 max\"\nFROM series_sample\nWHERE series_type_definition_id = (SELECT id FROM series_type_definition WHERE code = 'vo2_max')\n  AND $__timeFilter(recorded_at)\nORDER BY 1",
           "refId": "A"
         }
       ],
@@ -640,13 +615,14 @@
           "unit": "suffix: mL/kg/min",
           "decimals": 1,
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -658,12 +634,12 @@
       "options": {
         "reduceOptions": {
           "calcs": [
-            "lastNotNull"
+            "mean"
           ],
           "fields": "",
           "values": false
         },
-        "colorMode": "value",
+        "colorMode": "none",
         "graphMode": "area",
         "justifyMode": "center",
         "textMode": "value",
@@ -677,7 +653,7 @@
       "id": 10,
       "gridPos": {
         "x": 18,
-        "y": 10,
+        "y": 8,
         "w": 6,
         "h": 7
       },
@@ -691,7 +667,7 @@
       "id": 11,
       "gridPos": {
         "x": 0,
-        "y": 17,
+        "y": 15,
         "w": 24,
         "h": 1
       }
@@ -699,7 +675,6 @@
     {
       "type": "timeseries",
       "title": "Heart rate",
-      "description": "Min-max band and average per interval. Blue: heart rate depends on activity, so no single guideline applies.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -741,13 +716,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -804,7 +779,7 @@
       "id": 12,
       "gridPos": {
         "x": 0,
-        "y": 18,
+        "y": 16,
         "w": 24,
         "h": 8
       }
@@ -812,7 +787,7 @@
     {
       "type": "timeseries",
       "title": "Resting heart rate",
-      "description": "Daily average. Bands follow the NEWS2 pulse score: 51-90 green (0 points), 41-50 and 91-110 yellow (1), 111-130 orange (2), 40 or less and 131 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). NEWS2 targets acute care; a resting rate below 60 is common in fit adults (AHA, https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse).",
+      "description": "NEWS2",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -842,19 +817,18 @@
             "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
-            "gradientMode": "none",
+            "gradientMode": "scheme",
             "stacking": {
               "mode": "none",
               "group": "A"
             },
             "axisSoftMax": 100,
             "thresholdsStyle": {
-              "mode": "dashed+area"
+              "mode": "dashed"
             }
           },
           "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
+            "mode": "thresholds"
           },
           "thresholds": {
             "mode": "absolute",
@@ -874,10 +848,6 @@
               {
                 "color": "#EAB839",
                 "value": 91
-              },
-              {
-                "color": "orange",
-                "value": 111
               },
               {
                 "color": "red",
@@ -904,15 +874,14 @@
       "id": 13,
       "gridPos": {
         "x": 0,
-        "y": 26,
+        "y": 24,
         "w": 12,
         "h": 8
       }
     },
     {
       "type": "timeseries",
-      "title": "HRV (SDNN, daily average)",
-      "description": "Blue: no guideline. Cut-offs such as SDNN < 50 ms come from 24-hour Holter recordings and do not apply to short wearable readings (Task Force 1996, https://doi.org/10.1161/01.CIR.93.5.1043; Nunan et al. 2010, https://pubmed.ncbi.nlm.nih.gov/20663071/). Compare against your own baseline.",
+      "title": "HRV (SDNN)",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -953,13 +922,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -983,15 +952,15 @@
       "id": 14,
       "gridPos": {
         "x": 12,
-        "y": 26,
+        "y": 24,
         "w": 12,
         "h": 8
       }
     },
     {
       "type": "timeseries",
-      "title": "Blood oxygen (daily average)",
-      "description": "Bands follow the NEWS2 SpO2 scale 1: 96% or more green (0 points), 94-95% yellow (1), 92-93% orange (2), 91% or less red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf). Wrist oximeters read less accurately than clinical ones.",
+      "title": "Blood oxygen",
+      "description": "NEWS2",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1021,18 +990,17 @@
             "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
-            "gradientMode": "none",
+            "gradientMode": "scheme",
             "stacking": {
               "mode": "none",
               "group": "A"
             },
             "thresholdsStyle": {
-              "mode": "dashed+area"
+              "mode": "dashed"
             }
           },
           "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
+            "mode": "thresholds"
           },
           "thresholds": {
             "mode": "absolute",
@@ -1042,12 +1010,8 @@
                 "value": null
               },
               {
-                "color": "orange",
-                "value": 92
-              },
-              {
                 "color": "#EAB839",
-                "value": 94
+                "value": 92
               },
               {
                 "color": "green",
@@ -1075,15 +1039,15 @@
       "id": 15,
       "gridPos": {
         "x": 0,
-        "y": 34,
+        "y": 32,
         "w": 12,
         "h": 8
       }
     },
     {
       "type": "timeseries",
-      "title": "Respiratory rate (daily average)",
-      "description": "Bands follow the NEWS2 respiration score: 12-20 green (0 points), 9-11 yellow (1), 21-24 orange (2), 8 or less and 25 or more red (3) (Royal College of Physicians, https://www.rcp.ac.uk/media/alxev00t/news2-chart-1_the-news-scoring-system_0_0.pdf).",
+      "title": "Respiratory rate",
+      "description": "NEWS2",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1113,19 +1077,18 @@
             "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
-            "gradientMode": "none",
+            "gradientMode": "scheme",
             "stacking": {
               "mode": "none",
               "group": "A"
             },
             "axisSoftMax": 30,
             "thresholdsStyle": {
-              "mode": "dashed+area"
+              "mode": "dashed"
             }
           },
           "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
+            "mode": "thresholds"
           },
           "thresholds": {
             "mode": "absolute",
@@ -1143,7 +1106,7 @@
                 "value": 12
               },
               {
-                "color": "orange",
+                "color": "#EAB839",
                 "value": 21
               },
               {
@@ -1171,7 +1134,7 @@
       "id": 16,
       "gridPos": {
         "x": 12,
-        "y": 34,
+        "y": 32,
         "w": 12,
         "h": 8
       }
@@ -1184,15 +1147,15 @@
       "id": 17,
       "gridPos": {
         "x": 0,
-        "y": 42,
+        "y": 40,
         "w": 24,
         "h": 1
       }
     },
     {
-      "type": "timeseries",
-      "title": "Steps per day",
-      "description": "Per JST day, the larger of Apple Watch and iPhone counts; today is partial. Bands: under 5,000 red (sedentary), 5,000-7,999 yellow, 8,000 or more green. Sources: MHLW Physical Activity Guide 2023, about 8,000 steps/day or more for adults (https://www.mhlw.go.jp/content/001204942.pdf); Tudor-Locke & Bassett 2004, under 5,000 steps/day = sedentary (https://pubmed.ncbi.nlm.nih.gov/14715035/).",
+      "type": "barchart",
+      "title": "Steps",
+      "description": "MHLW/Tudor-Locke",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1215,26 +1178,16 @@
           "unit": "locale",
           "decimals": 0,
           "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 1,
-            "fillOpacity": 60,
-            "showPoints": "never",
-            "pointSize": 5,
-            "spanNulls": false,
-            "barAlignment": 0,
+            "fillOpacity": 80,
             "gradientMode": "none",
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
+            "lineWidth": 1,
             "axisSoftMax": 12000,
             "thresholdsStyle": {
-              "mode": "dashed+area"
+              "mode": "dashed"
             }
           },
           "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
+            "mode": "thresholds"
           },
           "thresholds": {
             "mode": "absolute",
@@ -1258,10 +1211,18 @@
         "overrides": []
       },
       "options": {
+        "xField": "time",
+        "orientation": "vertical",
+        "showValue": "never",
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 100,
         "legend": {
+          "showLegend": false,
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false,
           "calcs": []
         },
         "tooltip": {
@@ -1272,15 +1233,14 @@
       "id": 18,
       "gridPos": {
         "x": 0,
-        "y": 43,
+        "y": 41,
         "w": 8,
         "h": 8
       }
     },
     {
       "type": "timeseries",
-      "title": "Active energy per day",
-      "description": "Per JST day, the larger of Apple Watch and iPhone totals. Blue: no guideline sets a daily energy target.",
+      "title": "Active energy",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1321,13 +1281,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -1351,15 +1311,14 @@
       "id": 19,
       "gridPos": {
         "x": 8,
-        "y": 43,
+        "y": 41,
         "w": 8,
         "h": 8
       }
     },
     {
       "type": "timeseries",
-      "title": "Walking + running distance per day",
-      "description": "Per JST day, the larger of Apple Watch and iPhone totals. Blue: no guideline sets a daily distance.",
+      "title": "Distance",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1400,13 +1359,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -1430,7 +1389,7 @@
       "id": 20,
       "gridPos": {
         "x": 16,
-        "y": 43,
+        "y": 41,
         "w": 8,
         "h": 8
       }
@@ -1443,15 +1402,15 @@
       "id": 21,
       "gridPos": {
         "x": 0,
-        "y": 51,
+        "y": 49,
         "w": 24,
         "h": 1
       }
     },
     {
       "type": "timeseries",
-      "title": "Sleep per night",
-      "description": "Stacked stages per wake-up day (JST), naps included; the bar height is total sleep. Awake time appears only in the tooltip. Stages use one blue ramp, darker = deeper; gray = sessions without stage data. Bands: under 6 h red, 6-7 h yellow, 7-9 h green, 9-10 h yellow, over 10 h red. Sources: AASM/SRS adult consensus, 7 h or more (Watson et al. 2015, https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/); National Sleep Foundation ages 26-64: 7-9 h recommended, 6 or 10 h may be appropriate, under 6 or over 10 h not recommended (Hirshkowitz et al. 2015, https://pubmed.ncbi.nlm.nih.gov/29073398/).",
+      "title": "Sleep",
+      "description": "AASM/NSF",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1616,7 +1575,7 @@
       "id": 22,
       "gridPos": {
         "x": 0,
-        "y": 52,
+        "y": 50,
         "w": 16,
         "h": 9
       }
@@ -1624,7 +1583,6 @@
     {
       "type": "timeseries",
       "title": "Sleep score",
-      "description": "Open Wearables' own 0-100 score of the longest sleep each wake-up day. Blue: the score has no published bands.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1665,13 +1623,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -1696,7 +1654,7 @@
       "id": 23,
       "gridPos": {
         "x": 16,
-        "y": 52,
+        "y": 50,
         "w": 8,
         "h": 9
       }
@@ -1709,7 +1667,7 @@
       "id": 24,
       "gridPos": {
         "x": 0,
-        "y": 61,
+        "y": 59,
         "w": 24,
         "h": 1
       }
@@ -1717,7 +1675,6 @@
     {
       "type": "timeseries",
       "title": "Weight",
-      "description": "Each measurement. Manual Apple Health entries are hidden on days the OMRON scale also measured. Blue: weight alone has no guideline; see BMI.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1758,13 +1715,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -1777,10 +1734,8 @@
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": true,
-          "calcs": [
-            "lastNotNull"
-          ]
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
@@ -1790,7 +1745,7 @@
       "id": 25,
       "gridPos": {
         "x": 0,
-        "y": 62,
+        "y": 60,
         "w": 8,
         "h": 8
       }
@@ -1798,7 +1753,7 @@
     {
       "type": "timeseries",
       "title": "BMI",
-      "description": "Same measurements as Weight. Bands: 18.5-24.9 green (normal), under 18.5 yellow (underweight), 25-29.9 yellow (WHO overweight; JASSO obesity class 1), 30 or more red (WHO obesity). Sources: WHO (https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index), JASSO (http://www.jasso.or.jp/data/magazine/pdf/chart_A.pdf).",
+      "description": "WHO/JASSO",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1828,19 +1783,18 @@
             "pointSize": 5,
             "spanNulls": false,
             "barAlignment": 0,
-            "gradientMode": "none",
+            "gradientMode": "scheme",
             "stacking": {
               "mode": "none",
               "group": "A"
             },
             "axisSoftMax": 30,
             "thresholdsStyle": {
-              "mode": "dashed+area"
+              "mode": "dashed"
             }
           },
           "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
+            "mode": "thresholds"
           },
           "thresholds": {
             "mode": "absolute",
@@ -1871,10 +1825,8 @@
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": true,
-          "calcs": [
-            "lastNotNull"
-          ]
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
@@ -1884,7 +1836,7 @@
       "id": 26,
       "gridPos": {
         "x": 8,
-        "y": 62,
+        "y": 60,
         "w": 8,
         "h": 8
       }
@@ -1892,7 +1844,6 @@
     {
       "type": "timeseries",
       "title": "Body fat",
-      "description": "Each OMRON scale measurement. Blue: no clinical body-fat cut-off exists (Gallagher et al. 2000, https://pubmed.ncbi.nlm.nih.gov/10966886/).",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -1933,13 +1884,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -1953,10 +1904,8 @@
         "legend": {
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": true,
-          "calcs": [
-            "lastNotNull"
-          ]
+          "showLegend": false,
+          "calcs": []
         },
         "tooltip": {
           "mode": "single",
@@ -1966,7 +1915,7 @@
       "id": 27,
       "gridPos": {
         "x": 16,
-        "y": 62,
+        "y": 60,
         "w": 8,
         "h": 8
       }
@@ -1979,83 +1928,14 @@
       "id": 28,
       "gridPos": {
         "x": 0,
-        "y": 70,
+        "y": 68,
         "w": 24,
         "h": 1
       }
     },
     {
-      "type": "stat",
-      "title": "Workouts",
-      "description": "Workouts in the selected range. Blue: Apple Watch logs only started workouts, so this cannot be compared with weekly activity guidelines.",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "open-wearables"
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "open-wearables"
-          },
-          "editorMode": "code",
-          "format": "table",
-          "rawQuery": true,
-          "rawSql": "SELECT count(*) AS \"Workouts\"\nFROM event_record\nWHERE category = 'workout'\n  AND $__timeFilter(start_datetime)",
-          "refId": "A"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "decimals": 0,
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "blue",
-                "value": null
-              }
-            ]
-          },
-          "min": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "textMode": "value",
-        "wideLayout": true,
-        "showPercentChange": false,
-        "orientation": "auto",
-        "text": {
-          "valueSize": 48
-        }
-      },
-      "id": 29,
-      "gridPos": {
-        "x": 0,
-        "y": 71,
-        "w": 4,
-        "h": 7
-      }
-    },
-    {
       "type": "table",
       "title": "Workouts",
-      "description": "Workouts in the selected range, newest first.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -2184,9 +2064,9 @@
       },
       "id": 30,
       "gridPos": {
-        "x": 4,
-        "y": 71,
-        "w": 20,
+        "x": 0,
+        "y": 69,
+        "w": 24,
         "h": 7
       }
     },
@@ -2198,7 +2078,7 @@
       "id": 31,
       "gridPos": {
         "x": 0,
-        "y": 78,
+        "y": 76,
         "w": 24,
         "h": 1
       }
@@ -2206,7 +2086,6 @@
     {
       "type": "table",
       "title": "Data freshness",
-      "description": "Newest sample per type regardless of the selected range. \"Newest sample age\" includes time the watch was off-wrist; \"Since last receive\" is the time since the last background sync delivered this type.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -2272,7 +2151,7 @@
       "id": 32,
       "gridPos": {
         "x": 0,
-        "y": 79,
+        "y": 77,
         "w": 24,
         "h": 6
       }
@@ -2280,7 +2159,6 @@
     {
       "type": "timeseries",
       "title": "Heart rate sync delay",
-      "description": "For samples received in each interval, how old the newest heart rate sample was when it arrived (received - measured). The axis stops at 1 hour: a history import delivers only old samples and reaches months, which would flatten normal syncs. Hover a clipped point for its value. Blue: no target is defined.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "open-wearables"
@@ -2321,13 +2199,13 @@
           },
           "color": {
             "mode": "fixed",
-            "fixedColor": "blue"
+            "fixedColor": "#8e8e8e"
           },
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "blue",
+                "color": "#8e8e8e",
                 "value": null
               }
             ]
@@ -2352,7 +2230,7 @@
       "id": 33,
       "gridPos": {
         "x": 0,
-        "y": 85,
+        "y": 83,
         "w": 24,
         "h": 7
       }

@@ -34,5 +34,17 @@
       },
       "separateMinorPatch": true
     },
+    // The frontend talks to the backend of the same release, so both images move together.
+    {
+      "description": "Open Wearables",
+      "groupName": "Open Wearables",
+      "matchPackageNames": ["themomentum/open-wearables-*"],
+      "matchDatasources": ["docker"],
+      "versioning": "semver",
+      "group": {
+        "commitMessageTopic": "{{{groupName}}} group"
+      },
+      "separateMinorPatch": true
+    },
   ]
 }

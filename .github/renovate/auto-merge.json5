@@ -13,5 +13,11 @@
       "matchUpdateTypes": ["minor"],
       "automerge": false,
     },
+    // Open Wearables is still 0.x and its releases can break a deployment (0.9.0 did), so a person reads the release notes first.
+    {
+      "description": "Review Open Wearables updates",
+      "matchPackageNames": ["themomentum/open-wearables-*"],
+      "automerge": false,
+    },
   ]
 }

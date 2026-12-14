@@ -1,0 +1,46 @@
+kind: StatefulSet
+apiVersion: apps/v1
+metadata:
+  name: redis
+
+spec:
+  serviceName: redis
+  podManagementPolicy: Parallel
+  revisionHistoryLimit: 0
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      enableServiceLinks: false
+      nodeSelector:
+        kubernetes.io/hostname: moto-a1-3
+
+      volumes:
+        - name: data
+          hostPath:
+            path: /srv/open-wearables/redis
+            type: DirectoryOrCreate
+
+      containers:
+        - name: redis
+          image: redis
+          # Redis is the Celery broker: queued syncs must survive a restart.
+          args: ["redis-server", "--appendonly", "yes"]
+          ports:
+            - containerPort: 6379
+              name: redis
+          volumeMounts:
+            - mountPath: /data
+              name: data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            # A historical Apple Health backfill queues its payloads here.
+            limits:
+              memory: 2Gi

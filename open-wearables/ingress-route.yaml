@@ -1,0 +1,29 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: open-wearables
+
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`wearables.toki317.dev`)
+      middlewares:
+        - name: auth-admin
+          namespace: auth
+      services:
+        - namespace: open-wearables
+          kind: Service
+          name: frontend
+          port: http
+          scheme: http
+    # Public: the phone app signs in with an invitation code, not through forward auth.
+    - kind: Rule
+      match: Host(`wearables-api.toki317.dev`)
+      services:
+        - namespace: open-wearables
+          kind: Service
+          name: api
+          port: http
+          scheme: http

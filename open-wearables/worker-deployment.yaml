@@ -1,0 +1,35 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: worker
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: worker
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      enableServiceLinks: false
+      # On SIGTERM the workers finish the tasks in progress; an XML import can take minutes.
+      terminationGracePeriodSeconds: 300
+      containers:
+        - name: worker
+          image: open-wearables-backend
+          command: ["scripts/start/worker.sh"]
+          envFrom:
+            - configMapRef:
+                name: backend-env
+            - secretRef:
+                name: open-wearables
+          resources:
+            requests:
+              cpu: 100m
+              memory: 768Mi
+            # Runs an I/O worker and two prefork processes for XML imports.
+            limits:
+              memory: 3Gi

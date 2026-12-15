@@ -27,6 +27,8 @@ spec:
 
       containers:
         - name: mongo
+          # MongoDB 8.0.21 and later refuse to start on kernels 6.19 to 7.0.13 (see /proc/version_signature on the node),
+          # so check the node kernel before this update or a kernel upgrade.
           image: mongo:8.3.18
           env:
             - name: MONGO_INITDB_ROOT_USERNAME

@@ -29,7 +29,7 @@ python3 openapi2jsonschema.py https://github.com/cert-manager/cert-manager/relea
 python3 openapi2jsonschema.py https://github.com/rancher/system-upgrade-controller/releases/download/v0.21.1/crd.yaml
 
 # renovate:general datasource=helm depName=prometheus-operator-crds registryUrl=https://prometheus-community.github.io/helm-charts
-helm template --include-crds --repo https://prometheus-community.github.io/helm-charts --set settings.clusterName=test prometheus-operator-crds --version "33.0.2" > crd.yaml
+helm template --include-crds --repo https://prometheus-community.github.io/helm-charts --set settings.clusterName=test prometheus-operator-crds --version "34.0.0" > crd.yaml
 python3 openapi2jsonschema.py crd.yaml
 rm crd.yaml
 

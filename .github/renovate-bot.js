@@ -3,7 +3,24 @@ module.exports = {
   "username": "moto-renovate[bot]",
   "gitAuthor": "moto-renovate <138499486+moto-renovate[bot]@users.noreply.github.com>",
   "platform": "github",
-  "repositories": ["motoki317/manifest"],
+  "repositories": [
+    "motoki317/manifest",
+    "motoki317/agtlog",
+    "motoki317/kd",
+    "motoki317/ksync",
+    "motoki317/sc",
+    "motoki317/vrc-tsuyaku",
+    "motoki317/portfolio",
+  ],
+  "onboardingConfig": {
+    "extends": [
+      "config:recommended",
+      "github>motoki317/manifest//.github/renovate/auto-merge.json5",
+      "github>motoki317/manifest//.github/renovate/minimum-release-age.json5",
+      "github>motoki317/manifest//.github/renovate/semantic-commits.json5",
+      "github>motoki317/manifest//.github/renovate/commit-message.json5",
+    ],
+  },
   "hostRules": [
     {
       "hostType": "docker",

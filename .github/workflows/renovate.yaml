@@ -50,6 +50,10 @@ jobs:
           echo "RENOVATE_DRY_RUN=${{ github.event.inputs.dryRun || env.RENOVATE_DRY_RUN }}" >> "${GITHUB_ENV}"
           echo "LOG_LEVEL=${{ github.event.inputs.logLevel || env.LOG_LEVEL }}" >> "${GITHUB_ENV}"
 
+      - name: Limit push runs to manifest
+        if: github.event_name == 'push'
+        run: echo "RENOVATE_REPOSITORIES=motoki317/manifest" >> "$GITHUB_ENV"
+
       - name: Renovate
         uses: renovatebot/github-action@v48.0.3
         with:

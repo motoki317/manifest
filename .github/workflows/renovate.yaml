@@ -55,7 +55,7 @@ jobs:
         run: echo "RENOVATE_REPOSITORIES=motoki317/manifest" >> "$GITHUB_ENV"
 
       - name: Renovate
-        uses: renovatebot/github-action@v48.0.3
+        uses: renovatebot/github-action@v48.0.4
         with:
           renovate-image: "ghcr.io/renovatebot/renovate"
           renovate-version: "latest"

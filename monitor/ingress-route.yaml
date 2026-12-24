@@ -18,15 +18,3 @@ spec:
           name: grafana
           port: service
           scheme: http
-
-#    - kind: Rule
-#      match: Host(`monitor.toki317.dev`) && HeaderRegexp(`Authorization`, `^Bearer .+$`)
-#      middlewares:
-#        - name: auth-soft
-#          namespace: auth
-#      services:
-#        - namespace: monitor
-#          kind: Service
-#          name: grafana
-#          port: service
-#          scheme: http

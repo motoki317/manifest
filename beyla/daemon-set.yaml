@@ -16,8 +16,6 @@ spec:
     spec:
       hostPID: true
       serviceAccountName: beyla
-#      tolerations:
-#        - operator: Exists
 
       volumes:
         - name: beyla-config

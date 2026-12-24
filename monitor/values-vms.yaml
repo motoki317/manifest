@@ -35,9 +35,6 @@ grafana:
   enabled: false
   forceDeployDatasource: true
 
-defaultDashboards:
-  defaultTimezone: Asia/Tokyo
-
 vmsingle:
   # https://docs.victoriametrics.com/operator/api#vmsinglespec
   spec:
@@ -122,19 +119,6 @@ kube-state-metrics:
       topology.kubernetes.io/region,
       topology.kubernetes.io/zone
       ]
-
-prometheus-node-exporter:
-  prometheus:
-    monitor:
-      attachMetadata:
-        node: true
-      relabelings:
-        - action: replace
-          sourceLabels: [__meta_kubernetes_pod_node_name]
-          targetLabel: nodename
-        - action: replace
-          sourceLabels: [__meta_kubernetes_node_label_karpenter_sh_nodepool]
-          targetLabel: nodepool
 
 victoria-metrics-operator:
   admissionWebhooks:

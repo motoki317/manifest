@@ -10,6 +10,14 @@ spec:
   entryPoints:
     - websecure
   routes:
+    # The API serves its Prometheus metrics here without a login. The priority is needed because the /api rule below is longer.
+    - kind: Rule
+      match: Host(`{{ $.Values.host }}`) && PathPrefix(`/api/metrics`)
+      priority: 1000
+      services:
+        - kind: TraefikService
+          name: noop@internal
+
     - kind: Rule
       match: Host(`{{ $.Values.host }}`) && (PathPrefix(`/api`) || PathPrefix(`/.well-known`))
       services:

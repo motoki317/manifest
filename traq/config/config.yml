@@ -1,7 +1,7 @@
 origin: https://q.toki317.dev
 port: 3000
 
-allowSignUp: true
+allowSignUp: false
 
 accessLog:
   enabled: true

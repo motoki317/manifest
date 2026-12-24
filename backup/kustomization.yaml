@@ -1,3 +1,4 @@
+# Backs up only the k3s datastore. Disk snapshots of the cloud provider, set up outside this repo, cover the data under /srv.
 resources:
   - k3s-backup-cron-workflow.yaml
   - k3s-backup-workflow-template.yaml

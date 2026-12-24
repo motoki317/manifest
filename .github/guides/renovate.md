@@ -1,28 +1,43 @@
-# Renovate PRs
+# Merge Renovate PRs
 
-Renovate opens its PRs as `app/moto-renovate`. The comments in [`minimum-release-age.json5`](../renovate/minimum-release-age.json5) and [`auto-merge.json5`](../renovate/auto-merge.json5) say which updates wait a day, which auto-merge, and which wait for a person.
+Most updates auto-merge. You must merge the remaining PRs yourself: major updates, releases without a timestamp, PRs whose `validate` check failed, and a few packages such as MongoDB and Open Wearables. The comments in [`auto-merge.json5`](../renovate/auto-merge.json5) and [`minimum-release-age.json5`](../renovate/minimum-release-age.json5) say why each one waits.
 
-## Find the PRs that wait for a person
+## 1. Find waiting PRs
 
-Review major updates, PRs without `autoMergeRequest`, and auto-merge PRs whose `validate` check failed.
+List the open PRs from `app/moto-renovate`:
 
-Check each PR's `autoMergeRequest` field (`gh pr view <n> --json autoMergeRequest`) instead of guessing from the registry. Docker Hub images with over 1000 tags, such as traefik, mongo, and victoriametrics/*, often get no release timestamp because Docker Hub answers 403 past page 10 of the tag list. Even so, grafana/tempo with 14k tags still got one.
+```sh
+gh pr list --author app/moto-renovate --json number,title,autoMergeRequest,statusCheckRollup
+```
 
-## Check the release age
+Check PRs whose `autoMergeRequest` is empty or whose `validate` check failed. If `validate` failed, fix the cause before merging.
 
-Merge a release without a timestamp once it is over 24 hours old. Read its age from the upstream GitHub release's `published_at` or from the PR's last commit (`gh pr view <n> --json commits --jq '.commits[-1].committedDate'`). Renovate commits only after the release exists, so the last commit reflects the release time.
+## 2. Check that the release is over 24 hours old
 
-The `neoshowcase` chart (`oci://ghcr.io/traptitech/charts`) has no GitHub release. The `v1.10.x` releases of traPtitech/NeoShowcase are app versions whose numbers overlap the chart's versions. Instead, read the chart's release time from the `Update charts/neoshowcase to <version>` commit listed by `gh api 'repos/traPtitech/NeoShowcase/commits?path=charts/neoshowcase/Chart.yaml'`.
+Use the first timestamp that exists:
 
-## Database updates
+1. `published_at` of the upstream GitHub release.
+2. The date of the PR's last commit (Renovate commits only after the release): `gh pr view <n> --json commits --jq '.commits[-1].committedDate'`
 
-Renovate's update types do not follow database upgrade rules.
+The `neoshowcase` chart is an exception. The GitHub releases of traPtitech/NeoShowcase are versions of the app, not of the chart. Use the date of the commit `Update charts/neoshowcase to <version>` instead:
 
-- MariaDB runs `mariadb-upgrade` on every version change (`MARIADB_AUTO_UPGRADE` in [`db/mariadb-stateful-set.yaml`](../../db/mariadb-stateful-set.yaml)).
-- A MongoDB minor or major update requires the matching featureCompatibilityVersion. Right after the restart, before the kubelet rotates the log, `kubectl -n db logs mongo-0 | grep 5853300` shows the current value.
+```sh
+gh api 'repos/traPtitech/NeoShowcase/commits?path=charts/neoshowcase/Chart.yaml'
+```
 
-## Merge
+## 3. Check a database update
 
-Merge with `gh pr merge <n> --squash --match-head-commit <sha>`, using the full head SHA that you reviewed. Then check that the app's Argo CD Application reaches Synced and Healthy with `kubectl -n argocd get applications`.
+Renovate's major, minor, and patch labels do not match the upgrade rules of the databases.
 
-Traefik writes no access log. To read VictoriaMetrics, VictoriaLogs, or Tempo without a port-forward, go through the API server's service proxy: `kubectl get --raw /api/v1/namespaces/<namespace>/services/<service>:<port>/proxy/<path>`.
+- **MariaDB** requires no manual step. It runs `mariadb-upgrade` by itself on every version change.
+- **MongoDB** starts a new minor or major version only if its `featureCompatibilityVersion` matches the currently running version. You can check the value with `kubectl -n db logs mongo-0 | grep 5853300`. This log line is available only soon after a restart because the kubelet rotates the log.
+
+## 4. Merge
+
+Pass the full SHA of the commit you reviewed to `--match-head-commit`:
+
+```sh
+gh pr merge <n> --squash --match-head-commit <sha>
+```
+
+Then [check the app](local.md#check-an-app-after-the-merge).

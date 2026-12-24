@@ -51,8 +51,6 @@ spec:
                 secretKeyRef:
                   name: gitea
                   key: database-password
-            - name: GITEA__server_SSH_PORT
-              value: "2200"
             - name: GITEA__service__ENABLE_REVERSE_PROXY_AUTHENTICATION
               value: "true"
             - name: GITEA__security__REVERSE_PROXY_AUTHENTICATION_USER

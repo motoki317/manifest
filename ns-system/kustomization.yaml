@@ -9,6 +9,7 @@ helmCharts:
 
 resources:
   - app-namespace.yaml
+  - builder-network-policy.yaml
 
 generators:
   - ksops.yaml

@@ -1,7 +1,6 @@
 name: Renovate
 
 on:
-  # For manual dispatch
   workflow_dispatch:
     inputs:
       dryRun:
@@ -12,15 +11,12 @@ on:
         description: Log-Level
         default: debug
         required: false
-  # For rebasing
   push:
     branches: ["main"]
   schedule:
-    # Hour 0, 6, 12, 18 in JST(+9)
-    # which translates to hour 9, 15, 21, 27(3) in UTC(+0)
+    # 0:00, 6:00, 12:00, and 18:00 JST
     - cron: "0 3,9,15,21 * * *"
 
-# Limit renovate from executing concurrently
 concurrency:
   group: renovate
   cancel-in-progress: false
@@ -60,6 +56,5 @@ jobs:
           configurationFile: "${{ env.RENOVATE_CONFIG_FILE }}"
           token: "${{ steps.generate-token.outputs.token }}"
         env:
-          # Envs prefixed with "RENOVATE_" are passed to renovate container
           RENOVATE_DOCKER_IO_TOKEN: "${{ secrets.RENOVATE_DOCKER_IO_TOKEN }}"
           RENOVATE_GHCR_IO_TOKEN: "${{ secrets.RENOVATE_DOCKER_TOKEN }}"

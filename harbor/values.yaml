@@ -1,5 +1,3 @@
-# https://github.com/goharbor/harbor-helm/blob/main/values.yaml
-
 expose:
   type: clusterIP
   tls:
@@ -11,22 +9,19 @@ persistence:
   imageChartStorage:
     type: s3
     s3:
-      # Set an existing secret for S3 accesskey and secretkey
-      # keys in the secret should be REGISTRY_STORAGE_S3_ACCESSKEY and REGISTRY_STORAGE_S3_SECRETKEY for registry
+      # Needs the keys REGISTRY_STORAGE_S3_ACCESSKEY and REGISTRY_STORAGE_S3_SECRETKEY.
       existingSecret: "storage"
       region: ap-northeast-1
       bucket: toki317-harbor
 
 imagePullPolicy: Always
 
-# debug, info, warning, error or fatal
 logLevel: warning
 
 existingSecretAdminPassword: "password"
 
 existingSecretSecretKey: "secret-key"
 
-# If service exposed via "ingress", the Nginx will not be used
 nginx:
   image:
     repository: ghcr.io/octohelm/harbor/nginx-photon
@@ -74,8 +69,7 @@ registry:
   credentials:
     username: "registry"
     password: "password"
-    # Login and password in htpasswd string format. Excludes `registry.credentials.username`  and `registry.credentials.password`. May come in handy when integrating with tools like argocd or flux. This allows the same line to be generated each time the template is rendered, instead of the `htpasswd` function from helm, which generates different lines each time because of the salt.
-    # NOTE: has to match with above username/password, see: https://github.com/goharbor/harbor-helm/issues/1210
+    # The hash of the username and password above. Without it, the chart makes a new hash on each render.
     htpasswdString: "registry:$2a$10$NV62pUwuH2BQjr9PGGum6uTLlvUTV1fGVSkPQuDRwloYZKA.UsQAu"
 
 trivy:

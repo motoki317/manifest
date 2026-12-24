@@ -50,8 +50,6 @@ vmsingle:
 vmagent:
   # https://docs.victoriametrics.com/operator/api/index.html#vmagentspec
   spec:
-    # Select all monitoring resources in the cluster (e.g. VMServiceScrape)
-    selectAllByDefault: true
     scrapeInterval: 1m
     inlineScrapeConfig: |
       - job_name: s3
@@ -125,5 +123,4 @@ victoria-metrics-operator:
     certManager:
       enabled: true
   operator:
-    # Convert ServiceMonitor into VMServiceScrape with ownerReferences
     enable_converter_ownership: true

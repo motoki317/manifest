@@ -4,27 +4,10 @@ expose:
   type: clusterIP
   tls:
     enabled: false
-  clusterIP:
-    name: harbor
-    annotations: {}
-    ports:
-      httpPort: 80
-      httpsPort: 443
 
 externalURL: https://registry.toki317.dev
 
-internalTLS:
-  enabled: false
-
-ipFamily:
-  ipv6:
-    enabled: true
-  ipv4:
-    enabled: true
-
 persistence:
-  enabled: true
-  resourcePolicy: "keep"
   imageChartStorage:
     type: s3
     s3:
@@ -36,21 +19,12 @@ persistence:
 
 imagePullPolicy: Always
 
-# The update strategy for deployments with persistent volumes(jobservice, registry): "RollingUpdate" or "Recreate"
-# Set it as "Recreate" when "RWM" for volumes isn't supported
-updateStrategy:
-  type: RollingUpdate
-
 # debug, info, warning, error or fatal
 logLevel: warning
 
 existingSecretAdminPassword: "password"
-existingSecretAdminPasswordKey: HARBOR_ADMIN_PASSWORD
 
 existingSecretSecretKey: "secret-key"
-
-# Run the migration job via helm hook
-enableMigrateHelmHook: false
 
 # If service exposed via "ingress", the Nginx will not be used
 nginx:
@@ -105,7 +79,6 @@ registry:
     htpasswdString: "registry:$2a$10$NV62pUwuH2BQjr9PGGum6uTLlvUTV1fGVSkPQuDRwloYZKA.UsQAu"
 
 trivy:
-  enabled: true
   image:
     repository: ghcr.io/octohelm/harbor/trivy-adapter-photon
     # renovate:image-tag imageName=ghcr.io/octohelm/harbor/trivy-adapter-photon
@@ -115,7 +88,6 @@ trivy:
       memory: 2Gi
 
 database:
-  type: internal
   internal:
     image:
       repository: ghcr.io/octohelm/harbor/harbor-db
@@ -129,7 +101,6 @@ database:
       timeoutSeconds: 5
 
 redis:
-  type: internal
   internal:
     image:
       repository: ghcr.io/octohelm/harbor/redis-photon
@@ -142,9 +113,3 @@ exporter:
     # renovate:image-tag imageName=ghcr.io/octohelm/harbor/harbor-exporter
     tag: "v2.14.0"
   revisionHistoryLimit: 0
-
-metrics:
-  enabled: false
-
-trace:
-  enabled: false

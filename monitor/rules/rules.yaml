@@ -16,7 +16,6 @@ spec:
           annotations:
             summary: "Service is down"
             description: "Service is down for {{ $labels.instance }}"
-            # runbook_url: ""
 
         - alert: duration
           expr: >-
@@ -27,7 +26,6 @@ spec:
           annotations:
             summary: "Service is responding slowly"
             description: "Service response time is {{ $value }} for {{ $labels.instance }}"
-            # runbook_url: ""
 
     - name: domain
       rules:
@@ -40,7 +38,6 @@ spec:
           annotations:
             summary: "Domain expiry is less than 7 days"
             description: "Domain expires in {{ $value }} for {{ $labels.instance }}"
-            # runbook_url: ""
 
     - name: ssl
       rules:
@@ -54,7 +51,6 @@ spec:
           annotations:
             summary: "SSL certificate is expiring soon"
             description: "{{ $labels.instance }} のSSL証明書の有効期限が7日以内/期限切れ、または取得出来ません"
-            # runbook_url: ""
 
     - name: nodes
       rules:
@@ -67,7 +63,6 @@ spec:
           annotations:
             summary: "Node disk is filling up"
             description: "Disk for {{ $labels.instance }} / {{ $labels.device }} is {{ $value | humanizePercentage }} full"
-            # runbook_url: ""
 
         - alert: major_page_faults
           expr: >-
@@ -78,4 +73,3 @@ spec:
           annotations:
             summary: "Node is experiencing major page faults"
             description: "{{ $labels.instance }} のメモリ負荷が高くなっています"
-            # runbook_url: ""

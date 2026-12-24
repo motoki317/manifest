@@ -1,6 +1,4 @@
 deploymentStrategy:
-  type: RollingUpdate
-  # Avoid ebs "Multi-attach error"
   rollingUpdate:
     maxUnavailable: 1
     maxSurge: 1

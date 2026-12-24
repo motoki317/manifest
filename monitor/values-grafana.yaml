@@ -19,10 +19,14 @@ grafana.ini:
   users:
     auto_assign_org: true
     auto_assign_org_role: Viewer # Viewer, Editor, or Admin
-  # NOTE: To make users into "Grafana Admin", first retrieve user id inside the pod:
+  # NOTE: To make users into "Grafana Admin", first run `kubectl -n monitor port-forward deploy/grafana 3000` (the image has no shell),
+  # take the password from the `grafana` Secret, and retrieve user id:
   #  curl -v -u "admin:$GF_SECURITY_ADMIN_PASSWORD" "http://localhost:3000/api/users/lookup?loginOrEmail=example@example.com"
   # Then make this user into Grafana Admin:
   #  curl -v -u "admin:$GF_SECURITY_ADMIN_PASSWORD" -X PUT -H "Content-Type: application/json" -d '{"isGrafanaAdmin": true}' "http://localhost:3000/api/admin/users/<user-id>/permissions"
+  # Unused here, on by default since 13.1, and the source of Grafana's RCEs (CVE-2024-9264, CVE-2026-27876, CVE-2026-142621).
+  feature_toggles:
+    sqlExpressions: false
 
 persistence:
   enabled: true

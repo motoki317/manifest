@@ -8,9 +8,9 @@ helmCharts:
     releaseName: crds
     valuesInline: {}
 
-  - repo: https://grafana.github.io/helm-charts
+  - repo: https://grafana-community.github.io/helm-charts
     name: grafana
-    version: "10.5.15"
+    version: "15.5.3"
     includeCRDs: true
     namespace: monitor
     releaseName: grafana

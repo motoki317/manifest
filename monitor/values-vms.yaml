@@ -71,6 +71,22 @@ kubelet:
   vmScrape:
     spec:
       interval: 1m
+  vmScrapes:
+    kubelet:
+      spec:
+        # Replaces the chart's default list, so the first three rules repeat it.
+        metricRelabelConfigs:
+          - action: labeldrop
+            regex: (uid)
+          - action: labeldrop
+            regex: (id|name)
+          - action: drop
+            source_labels: [__name__]
+            regex: (rest_client_request_duration_seconds_bucket|rest_client_request_duration_seconds_sum|rest_client_request_duration_seconds_count)
+          # k3s runs the API server in the kubelet's process, so both endpoints serve these. The rules read them from job="apiserver".
+          - action: drop
+            source_labels: [__name__]
+            regex: (apiserver|etcd)_.+
 
 # The chart syncs rules even for disabled components. Exclude their groups to avoid querying absent jobs.
 defaultRules:

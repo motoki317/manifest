@@ -110,6 +110,9 @@ trivy:
     repository: ghcr.io/octohelm/harbor/trivy-adapter-photon
     # renovate:image-tag imageName=ghcr.io/octohelm/harbor/trivy-adapter-photon
     tag: "v2.14.0"
+  resources:
+    limits:
+      memory: 2Gi
 
 database:
   type: internal

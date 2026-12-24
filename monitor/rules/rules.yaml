@@ -56,7 +56,7 @@ spec:
       rules:
         - alert: disk
           expr: >-
-            (1 - (node_filesystem_avail_bytes{device=~"/dev/.*"} / node_filesystem_size_bytes{device=~"/dev/.*"})) > 0.95
+            (1 - (node_filesystem_avail_bytes{device=~"/dev/.*"} / node_filesystem_size_bytes{device=~"/dev/.*"})) > 0.90
           for: 5m
           labels:
             severity: critical

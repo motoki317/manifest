@@ -66,10 +66,10 @@ jobs:
 
       - name: Check multi-app build
         run: |
-          .scripts/build.sh beyla > expected.yaml
+          .scripts/build.sh japari > expected.yaml
           echo '---' >> expected.yaml
-          .scripts/build.sh tempo >> expected.yaml
+          .scripts/build.sh gitea >> expected.yaml
           mkdir -p "$RUNNER_TEMP/empty"
           echo "resources: []" > "$RUNNER_TEMP/empty/kustomization.yaml"
-          .scripts/build.sh beyla "$RUNNER_TEMP/empty" tempo "$RUNNER_TEMP/empty" > actual.yaml
+          .scripts/build.sh japari "$RUNNER_TEMP/empty" gitea "$RUNNER_TEMP/empty" > actual.yaml
           diff -u expected.yaml actual.yaml

@@ -27,3 +27,5 @@ spec:
   endpoints:
     - port: metrics
       interval: 1m
+      # Keep the service label that Traefik sets. The Traefik dashboard groups by it.
+      honorLabels: true

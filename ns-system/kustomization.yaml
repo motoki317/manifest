@@ -47,3 +47,27 @@ patches:
                   # https://gitlab.com/gitlab-org/charts/gitlab/-/issues/6094
                   - name: AWS_REQUEST_CHECKSUM_CALCULATION
                     value: WHEN_REQUIRED
+  # The migration must finish before the new pods start, but as a PreSync hook it waits forever for a changed Secret,
+  # whose new hashed name exists only after PreSync. So run both in the first wave of the sync.
+  - patch: |
+      apiVersion: batch/v1
+      kind: Job
+      metadata:
+        name: ns-migrate
+        namespace: ns-system
+        annotations:
+          helm.sh/hook: null
+          argocd.argoproj.io/hook: Sync
+          argocd.argoproj.io/sync-wave: "-1"
+  - target:
+      kind: Secret
+      name: ns
+    patch: |
+      apiVersion: v1
+      kind: Secret
+      metadata:
+        name: ns
+        annotations:
+          argocd.argoproj.io/sync-wave: "-1"
+          # Old pods need the old Secret until the new ones run.
+          argocd.argoproj.io/sync-options: PruneLast=true

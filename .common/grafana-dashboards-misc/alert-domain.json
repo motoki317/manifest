@@ -46,7 +46,7 @@
           "showLineNumbers": false,
           "showMiniMap": false
         },
-        "content": "期限まで3日を切るとアラートが鳴ります\n\n5分毎に検証するので若干のラグがあります",
+        "content": "期限まで7日を切るとアラートが鳴ります\n\n5分毎に検証するので若干のラグがあります",
         "mode": "markdown"
       },
       "pluginVersion": "12.1.1",

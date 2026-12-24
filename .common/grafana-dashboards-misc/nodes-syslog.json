@@ -160,7 +160,7 @@
             "uid": "${datasource}"
           },
           "editorMode": "code",
-          "expr": "{job=\"node/syslog\", node=~\"$node\"} |~ \"$search\"",
+          "expr": "{job=\"node/syslog\", node=~\"$node\"} ~\"$search\"",
           "queryType": "instant",
           "refId": "A"
         }

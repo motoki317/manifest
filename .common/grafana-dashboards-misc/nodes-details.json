@@ -403,7 +403,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(irate(node_cpu_seconds_total{mode!=\"idle\"}[5m]))",
+          "expr": "1 - avg(irate(node_cpu_seconds_total{mode=\"idle\"}[5m]))",
           "format": "time_series",
           "hide": false,
           "instant": true,
@@ -412,40 +412,9 @@
           "legendFormat": "",
           "refId": "A",
           "step": 900
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${datasource}"
-          },
-          "editorMode": "code",
-          "exemplar": true,
-          "expr": "count(sum by (cpu) (node_cpu_seconds_total{mode=\"idle\"}))",
-          "format": "time_series",
-          "hide": false,
-          "instant": true,
-          "interval": "",
-          "intervalFactor": 1,
-          "legendFormat": "",
-          "refId": "B",
-          "step": 900
         }
       ],
       "title": "CPU Usage",
-      "transformations": [
-        {
-          "id": "configFromData",
-          "options": {
-            "configRefId": "B",
-            "mappings": [
-              {
-                "fieldName": "count(sum by (cpu) (node_cpu_seconds_total{mode=\"idle\", node=\"moto-a1-3\"}))",
-                "handlerKey": "max"
-              }
-            ]
-          }
-        }
-      ],
       "type": "gauge"
     },
     {
@@ -2600,16 +2569,9 @@
         "baseFilters": [],
         "datasource": {
           "type": "prometheus",
-          "uid": "70XbdJRnk"
+          "uid": "${datasource}"
         },
-        "filters": [
-          {
-            "condition": "",
-            "key": "node",
-            "operator": "=",
-            "value": "moto-a1-3"
-          }
-        ],
+        "filters": [],
         "name": "filter",
         "type": "adhoc"
       }

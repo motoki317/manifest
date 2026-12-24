@@ -3273,7 +3273,7 @@
                 "uid": "${prom}"
               },
               "exemplar": true,
-              "expr": "sum(increase(echo_request_duration_seconds_count{instance=\"$server\",code!~\"[12345]..\",url=~\"$url\"}[1h]))",
+              "expr": "sum(increase(echo_request_duration_seconds_count{code!~\"[12345]..\",url=~\"$url\"}[1h]))",
               "format": "time_series",
               "hide": false,
               "interval": "10m",
@@ -4563,7 +4563,7 @@
         "baseFilters": [],
         "datasource": {
           "type": "prometheus",
-          "uid": "70XbdJRnk"
+          "uid": "${prom}"
         },
         "filters": [
           {

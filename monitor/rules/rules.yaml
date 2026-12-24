@@ -47,6 +47,7 @@ spec:
         - alert: ssl_expiry
           expr: >-
             ssl_cert_not_after - time() < 86400 * 7
+            or ssl_probe_success == 0
           for: 5m
           labels:
             severity: critical
@@ -65,7 +66,7 @@ spec:
             severity: critical
           annotations:
             summary: "Node disk is filling up"
-            description: "Disk for {{ $labels.node }} / {{ $labels.device }} is {{ $value | humanizePercentage }} full"
+            description: "Disk for {{ $labels.instance }} / {{ $labels.device }} is {{ $value | humanizePercentage }} full"
             # runbook_url: ""
 
         - alert: major_page_faults

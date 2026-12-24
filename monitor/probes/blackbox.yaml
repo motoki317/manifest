@@ -24,3 +24,9 @@ spec:
         - https://traefik.toki317.dev/
         - https://monitor.toki317.dev/
         - https://monitor-nodes.toki317.dev/
+        # The hosts from ns.toki317.dev down end at the login page, so also probe the services behind it.
+        - http://ns-dashboard.ns-system.svc.cluster.local/
+        - http://argocd-server.argocd.svc.cluster.local/healthz
+        - http://argo-argo-workflows-server.argo.svc.cluster.local:2746/
+        - http://grafana.monitor.svc.cluster.local/api/health
+        - http://kube-ops-view.kube-ops-view.svc.cluster.local/health

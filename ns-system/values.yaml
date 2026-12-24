@@ -119,10 +119,6 @@ dashboard:
 gateway:
   replicas: 1
 
-giteaIntegration:
-  enabled: true
-  url: https://git.toki317.dev
-
 ssgen:
   replicas: 2
 

@@ -49,8 +49,20 @@ jobs:
         run: |
           for DIR in ./*/; do
             echo "Validating $DIR"
-            .scripts/build.sh "$DIR" | .scripts/check.sh
+            .scripts/build.sh "$DIR" | tee "$RUNNER_TEMP/$(basename "$DIR").yaml" | .scripts/check.sh
           done
+
+      - name: Check that NeoShowcase apps cannot claim a host served here
+        run: |
+          yq -N 'select(.kind == "IngressRoute") | .spec.routes[].match' "$RUNNER_TEMP"/*.yaml |
+            grep -oE '[a-z0-9-]+\.toki317\.dev' | sort -u > hosts
+          yq '.domains[] | select(.domain == "*.toki317.dev") | .excludes[]' ns-system/values.yaml | sort > excludes
+          missing=$(comm -23 hosts excludes)
+          if [ -n "$missing" ]; then
+            echo "Add these hosts to excludes of *.toki317.dev in ns-system/values.yaml:"
+            echo "$missing"
+            exit 1
+          fi
 
       - name: Check multi-app build
         run: |

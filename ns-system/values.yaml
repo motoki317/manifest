@@ -64,6 +64,8 @@ domains:
       - refsearch.toki317.dev
       - registry.toki317.dev
       - traefik.toki317.dev
+      - wearables-api.toki317.dev
+      - wearables.toki317.dev
       - workflow.toki317.dev
     auth: *appAuth
 

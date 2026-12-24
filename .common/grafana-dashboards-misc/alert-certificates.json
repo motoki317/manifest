@@ -330,7 +330,7 @@
           "displayType": "Regular",
           "displayValueWithAlias": "Never",
           "editorMode": "code",
-          "expr": "ssl_tls_connect_success == 0",
+          "expr": "ssl_probe_success == 0",
           "format": "time_series",
           "hide": false,
           "instant": true,

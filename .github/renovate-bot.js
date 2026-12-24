@@ -6,8 +6,10 @@ module.exports = {
   "repositories": [
     "motoki317/manifest",
     "motoki317/agtlog",
+    "motoki317/animovi",
     "motoki317/kd",
     "motoki317/ksync",
+    "motoki317/noctiluca",
     "motoki317/sc",
     "motoki317/vrc-tsuyaku",
     "motoki317/portfolio",

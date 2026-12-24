@@ -3,8 +3,8 @@
   "customManagers": [
     {
       "description": "Process custom dependencies",
-      "fileMatch": [
-        ".+"
+      "managerFilePatterns": [
+        "/.+/"
       ],
       // Example: (github-releases) version: "v1.27.3"
       "matchStrings": [
@@ -15,8 +15,8 @@
     },
     {
       "description": "k3s versioning",
-      "fileMatch": [
-        ".+"
+      "managerFilePatterns": [
+        "/.+/"
       ],
       "matchStrings": [
         // Example: version: "v1.27.3+k3s1"
@@ -27,21 +27,9 @@
       "versioningTemplate": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\+k3s(?<build>\\d+)$",
     },
     {
-      "description": "OCI image dependencies (full)",
-      "fileMatch": [
-        ".+"
-      ],
-      "matchStrings": [
-        // Example:
-        // fooImage: "ghcr.io/motoki317/k8s-csi-s3:0.40.8-p1"
-        "# renovate:image-full\n.*?\"(?<packageName>[^\\s:]+):(?<currentValue>.+)\"",
-      ],
-      "datasourceTemplate": "docker",
-    },
-    {
       "description": "OCI image dependencies (tag)",
-      "fileMatch": [
-        ".+"
+      "managerFilePatterns": [
+        "/.+/"
       ],
       "matchStrings": [
         // Example:
@@ -53,8 +41,8 @@
     },
     {
       "description": "GitHub URL dependencies",
-      "fileMatch": [
-        ".+"
+      "managerFilePatterns": [
+        "/.+/"
       ],
       "matchStrings": [
         // Example: kustomize build https://github.com/argoproj/argo-cd//manifests/crds?ref=v2.7.6 | kubectl create -f -
@@ -63,8 +51,6 @@
         "# renovate:github-url\n.*?https://raw\\.githubusercontent\\.com/(?<depName>[^/]+/[^/]+)/(?<currentValue>[^/]+)",
         // Example: - https://github.com/rancher/system-upgrade-controller/releases/download/v0.11.0/crd.yaml
         "# renovate:github-url\n.*?https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/(?<currentValue>[^/]+)",
-        // Example: wget https://github.com/argoproj/argo-cd/archive/v2.12.4.zip
-        "# renovate:github-url\n.*?https://github\\.com/(?<depName>[^/]+/[^/]+)/archive/(?<currentValue>[^/]+)\.zip",
       ],
       "datasourceTemplate": "github-releases",
     },

@@ -57,8 +57,6 @@ jobs:
       - name: Renovate
         uses: renovatebot/github-action@v48.0.4
         with:
-          renovate-image: "ghcr.io/renovatebot/renovate"
-          renovate-version: "latest"
           configurationFile: "${{ env.RENOVATE_CONFIG_FILE }}"
           token: "${{ steps.generate-token.outputs.token }}"
         env:

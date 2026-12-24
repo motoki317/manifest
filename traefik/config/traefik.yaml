@@ -15,13 +15,6 @@ metrics:
   prometheus:
     entryPoint: metrics
 
-tracing:
-  sampleRate: 0.01
-  otlp:
-    grpc:
-      endpoint: tempo.tempo.svc.cluster.local:4317
-      insecure: true
-
 providers:
   kubernetesCRD:
     allowCrossNamespace: true

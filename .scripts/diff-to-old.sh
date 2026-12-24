@@ -7,9 +7,9 @@ cd "$(dirname "$0")"/..
 if [ "$#" -lt 1 ]; then
   echo >&2 "A utility script to build and compare a kustomize directory."
   echo >&2 "Usage: $0 <relative-dir-to-build> [dir2 [...]]"
-  echo >&2 "Example: $0 ./tempo"
-  echo >&2 "Example: TARGET=feat/my-branch $0 ./tempo/"
-  echo >&2 "Example: DYFF_OPTIONS=\"--omit-header --output github\" $0 ./tempo/"
+  echo >&2 "Example: $0 ./gitea"
+  echo >&2 "Example: TARGET=feat/my-branch $0 ./gitea/"
+  echo >&2 "Example: DYFF_OPTIONS=\"--omit-header --output github\" $0 ./gitea/"
   exit 1
 fi
 

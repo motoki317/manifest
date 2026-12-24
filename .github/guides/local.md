@@ -6,11 +6,11 @@ Edit the app's directory, then run these commands from the clone inside `nix dev
 
 ```sh
 just setup        # once per clone: downloads the CRD schemas
-just check tempo  # validates the app
-just diff tempo   # diffs the rendered manifests against main
+just check gitea  # validates the app
+just diff gitea   # diffs the rendered manifests against main
 ```
 
-To compare against another revision, run `TARGET=<revision> just diff tempo`.
+To compare against another revision, run `TARGET=<revision> just diff gitea`.
 
 Edit an encrypted Secret with `.scripts/secret-edit.sh <file>`. Builds and diffs leave these Secrets out, both here and in CI.
 
@@ -20,7 +20,7 @@ Open a PR when the checks pass. CI validates every app and posts the diff as a c
 
 `kubectl -n argocd get applications` must show the app as Synced and Healthy.
 
-To read metrics, logs, or traces without a port-forward, call the service through the API server:
+To read metrics or logs without a port-forward, call the service through the API server:
 
 ```sh
 kubectl get --raw /api/v1/namespaces/<namespace>/services/<service>:<port>/proxy/<path>

@@ -7,7 +7,7 @@ You can render an app's manifests (without Secrets) with no cluster access. [Nix
 ```sh
 git clone https://github.com/motoki317/manifest && cd manifest
 nix develop
-just build tempo
+just build gitea
 ```
 
 - [Change, add, or retire an app](.github/guides/local.md)

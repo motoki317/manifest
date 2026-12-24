@@ -2,7 +2,7 @@
 
 ## `just build <dir>`
 
-Render the app with Kustomize and Helm. The Nix shell uses a dry-run ksops plugin, not the cluster decryption key.
+Render the app with Kustomize and Helm. Secrets encrypted with sops are left out, as in CI.
 
 ## `NAMESPACE`
 

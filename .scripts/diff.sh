@@ -16,7 +16,6 @@ convert() {
   FILE=$1
   OUTPUT=$2
 
-  # Exclude some dynamically generated fields from comparing
   <"$FILE" yq '(select(.kind == "Secret" and .type == "kubernetes.io/tls") | .data) = {}' |
     yq '(select(.kind == "ValidatingWebhookConfiguration") | .webhooks.[].clientConfig.caBundle) = ""' |
     yq '(select(.kind == "MutatingWebhookConfiguration") | .webhooks.[].clientConfig.caBundle) = ""' |

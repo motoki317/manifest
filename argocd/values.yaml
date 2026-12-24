@@ -6,15 +6,12 @@ global:
 repoServer:
   volumes:
     # https://github.com/viaduct-ai/kustomize-sops#argo-cd-integration-
-    # 1. Define an emptyDir volume which will hold the custom binaries
     - name: custom-tools
       emptyDir: {}
     - name: age-key
       secret:
         secretName: age-key
 
-  # https://github.com/viaduct-ai/kustomize-sops#argo-cd-integration-
-  # 2. Use an init container to download/copy custom binaries into the emptyDir
   initContainers:
     - name: install-ksops
       image: alpine:latest
@@ -44,8 +41,6 @@ repoServer:
           name: custom-tools
 
   volumeMounts:
-    # https://github.com/viaduct-ai/kustomize-sops#argo-cd-integration-
-    # 3. Volume mount the custom binary to the bin directory
     - mountPath: /usr/local/bin/ksops
       name: custom-tools
       subPath: ksops

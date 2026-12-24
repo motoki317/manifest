@@ -13,10 +13,9 @@ grafana.ini:
     auto_sign_up: true
     sync_ttl: 60
     enable_login_token: false
-  # Auto-assign *organization* roles (NOT Grafana Admin) to SSO users
   users:
     auto_assign_org: true
-    auto_assign_org_role: Viewer # Viewer, Editor, or Admin
+    auto_assign_org_role: Viewer
   # NOTE: To make users into "Grafana Admin", first run `kubectl -n monitor port-forward deploy/grafana 3000` (the image has no shell),
   # take the password from the `grafana` Secret, and retrieve user id:
   #  curl -v -u "admin:$GF_SECURITY_ADMIN_PASSWORD" "http://localhost:3000/api/users/lookup?loginOrEmail=example@example.com"

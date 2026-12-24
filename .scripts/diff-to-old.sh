@@ -44,13 +44,12 @@ for dir in "$@"; do
   echo >&2 "==> [$DIR] Building at ${TARGET} ..."
   if [ -d "$WORKTREE_DIR/$DIR" ]; then
     BEFORE_DIR="$(cd "$WORKTREE_DIR/$DIR";pwd)"
-    # Copy ./charts directory (if any) in current directory to avoid downloading twice
+    # Saves a second chart download.
     if [ -d "$DIR/charts" ]; then
       cp -r "$DIR/charts" "$BEFORE_DIR/charts"
     fi
     .scripts/build.sh "$BEFORE_DIR" > "$BEFORE_TMP"
   else
-    # If directory did not exist before, set empty result
     echo "" > "$BEFORE_TMP"
   fi
 

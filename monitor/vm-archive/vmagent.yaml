@@ -15,7 +15,6 @@ spec:
     - url: http://vmsingle-vm-archive.monitor.svc.cluster.local.:8428/api/v1/write
   scrapeInterval: 1m
 
-  # Scrapes ServiceMonitors with vm-archive: true label
   serviceScrapeNamespaceSelector:
     matchExpressions:
       - key: kubernetes.io/metadata.name

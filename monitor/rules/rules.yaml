@@ -65,7 +65,7 @@ spec:
             severity: critical
           annotations:
             summary: "Node disk is filling up"
-            description: "Disk for {{ $labels.node }} / {{ $labels.device }} is at {{ $value }}%"
+            description: "Disk for {{ $labels.node }} / {{ $labels.device }} is {{ $value | humanizePercentage }} full"
             # runbook_url: ""
 
         - alert: major_page_faults

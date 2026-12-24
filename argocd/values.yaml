@@ -200,12 +200,6 @@ notifications:
         send:
         - app-deployed
         when: app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy'
-    trigger.on-preview-deployed: |
-      - description: Application is synced and healthy. Triggered once per commit.
-        oncePer: app.status.operationState.startedAt
-        send:
-        - app-preview-deployed
-        when: app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy'
     trigger.on-health-degraded: |
       - description: Application has degraded
         send:
@@ -226,8 +220,3 @@ notifications:
         send:
         - app-sync-status-unknown
         when: app.status.sync.status == 'Unknown'
-    trigger.on-sync-succeeded: |
-      - description: Application syncing has succeeded
-        send:
-        - app-sync-succeeded
-        when: app.status.operationState.phase in ['Succeeded']

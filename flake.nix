@@ -7,10 +7,6 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
-    ksops-dry-run = {
-      url = "github:motoki317/ksops-dry-run";
-      flake = false;
-    };
   };
 
   outputs =
@@ -30,16 +26,8 @@
           ...
         }:
         let
-          ksops = pkgs.buildGoModule {
-            pname = "ksops";
-            version = "0.4.0";
-            src = inputs.ksops-dry-run;
-            vendorHash = "sha256-Y9fKh08gIfRpuJDYwJpzex8oQdFdlmV8vz2RK7eKXvk=";
-            proxyVendor = true;
-            postInstall = ''
-              mv $out/bin/ksops-dry-run $out/bin/ksops
-            '';
-          };
+          # Skips decryption: Secrets are left out of local builds, as in CI.
+          ksops = pkgs.writeShellScriptBin "ksops" "";
         in
         {
           _module.args.pkgs = import inputs.nixpkgs {

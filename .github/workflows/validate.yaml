@@ -44,6 +44,8 @@ jobs:
           sudo install kubeconform /usr/local/bin && rm kubeconform kubeconform-linux-amd64.tar.gz
 
       - name: Build and validate
+        # Naming the shell turns on pipefail, so an app that does not build fails the job.
+        shell: bash
         run: |
           for DIR in ./*/; do
             echo "Validating $DIR"

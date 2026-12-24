@@ -1,7 +1,7 @@
 helmCharts:
   - repo: oci://ghcr.io/motoki317/charts
     name: kd
-    version: "0.4.0"
+    version: "0.5.0"
     includeCRDs: true
     namespace: kd
     releaseName: kd

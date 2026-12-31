@@ -26,6 +26,16 @@ spec:
         - name: config
           configMap:
             name: config
+      initContainers:
+        # Traefik tries to download its plugins only once, and answers 404 on their routes if that fails.
+        # After a reboot of the node it starts before the network works. The wait is limited, because
+        # abortOnPluginFailure would take every route down together with the plugin registry.
+        - name: wait-for-plugin-registry
+          image: traefik:v3.8.3
+          command:
+            - sh
+            - -c
+            - timeout 60 sh -c 'until wget -q --spider -T 5 https://plugins.traefik.io/; do sleep 1; done' || true
       containers:
         - name: traefik
           image: traefik:v3.8.3

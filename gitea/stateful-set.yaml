@@ -31,7 +31,10 @@ spec:
           ports:
             - containerPort: 3000
               name: http
+            # A LoadBalancer Service would hide the client address: k3s's ServiceLB masquerades, even with
+            # externalTrafficPolicy: Local. sshd would then penalize everybody for one scanner's failed logins.
             - containerPort: 22
+              hostPort: 2200
               name: ssh
           env:
             - name: USER_UID

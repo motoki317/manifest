@@ -1,7 +1,6 @@
 resources:
 - ingress-route.yaml
 - service.yaml
-- ssh-service.yaml
 - stateful-set.yaml
 
 images:

@@ -44,16 +44,6 @@ spec:
       ports:
         - port: 80
         - port: 443
-    # Clones over SSH from git.toki317.dev:2200
-    - to:
-        - namespaceSelector:
-            matchLabels:
-              kubernetes.io/metadata.name: gitea
-          podSelector:
-            matchLabels:
-              app: gitea
-      ports:
-        - port: 22
     - to:
         - podSelector:
             matchLabels:

@@ -6,7 +6,7 @@ resources:
 images:
 - name: gitea
   newName: gitea/gitea
-  newTag: 28.5.0
+  newTag: 29.0.0
 
 generators:
 - ksops.yaml
